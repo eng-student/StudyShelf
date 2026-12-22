@@ -10,9 +10,9 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyProduct("StudyShelf")]
 [assembly: System.Reflection.AssemblyCompany("StudyShelf")]
 [assembly: System.Reflection.AssemblyDescription("Light PDF reader that organises school files into subject tabs")]
-[assembly: System.Reflection.AssemblyVersion("3.2.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.2.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("3.2")]
+[assembly: System.Reflection.AssemblyVersion("3.2.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.2.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("3.2.1")]
 
 namespace StudyShelf
 {

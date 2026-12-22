@@ -60,12 +60,53 @@ namespace StudyShelf
             return f;
         }
 
+        /// <summary>
+        /// Right-to-left text goes through GDI+. TextRenderer (GDI) also adds up the offsets of every saved Graphics state,
+        /// so on Windows the offset of the mirrored surface pushes the text out of the window. r is in real (unmirrored) pixels.
+        /// </summary>
+        static void DrawRtl(Graphics g, string text, Font f, RectangleF r, Color c, TextFormatFlags flags, bool wrap)
+        {
+            if (string.IsNullOrEmpty(text) || r.Width <= 0) return;
+            bool rtl = (flags & TextFormatFlags.RightToLeft) != 0, right = (flags & TextFormatFlags.Right) != 0;
+            float pad = (flags & TextFormatFlags.NoPadding) != 0 ? 0 : f.GetHeight(g) / 6f; // same margin as TextRenderer
+            using (var sf = new StringFormat(StringFormat.GenericTypographic))
+            using (var br = new SolidBrush(c))
+            {
+                sf.FormatFlags = (rtl ? StringFormatFlags.DirectionRightToLeft : 0) | (wrap ? 0 : StringFormatFlags.NoWrap | StringFormatFlags.NoClip);
+                sf.SetDigitSubstitution(0, StringDigitSubstitute.None);
+                sf.Alignment = (flags & TextFormatFlags.HorizontalCenter) != 0 ? StringAlignment.Center : right == rtl ? StringAlignment.Near : StringAlignment.Far;
+                sf.LineAlignment = wrap ? StringAlignment.Near : StringAlignment.Center;
+                r.Inflate(-pad, 0);
+                if (wrap) sf.Trimming = (flags & TextFormatFlags.EndEllipsis) != 0 ? StringTrimming.EllipsisWord : StringTrimming.None;
+                else
+                {
+                    float need = g.MeasureString(text, f, PointF.Empty, sf).Width, over = need - r.Width;
+                    if (over <= pad * 2 + need * 0.05f)
+                    {   // fits, or is a hair too wide because GDI and GDI+ measure differently: never cut it
+                        sf.Trimming = StringTrimming.None;
+                        if (over > -1)
+                        {
+                            float grow = over + 2;
+                            if (sf.Alignment == StringAlignment.Center) r.Inflate(grow / 2, 0);
+                            else { if (right) r.X -= grow; r.Width += grow; }
+                        }
+                    }
+                    else sf.Trimming = (flags & TextFormatFlags.PathEllipsis) != 0 ? StringTrimming.EllipsisPath : StringTrimming.EllipsisCharacter;
+                    float low = f.GetHeight(g) * 1.3f - r.Height; // a line taller than its box must still be drawn
+                    if (low > 0) r.Inflate(0, low / 2);
+                }
+                g.DrawString(text, f, br, r, sf);
+            }
+        }
+
         /// <summary>Wrapped text.</summary>
         public static void Block(Graphics g, string text, Font f, Rectangle r, Color c, TextFormatFlags flags)
         {
             var st = g.Save(); RectangleF q = r; bool mir = Unmirror(g, ref q);
-            TextRenderer.DrawText(g, text, f, Rectangle.Round(q), c, Direction(text, mir, flags | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix |
-                TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform));
+            flags = Direction(text, mir, flags);
+            if (L.Rtl) DrawRtl(g, text, f, q, c, flags, true);
+            else TextRenderer.DrawText(g, text, f, Rectangle.Round(q), c, flags | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix |
+                TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
             g.Restore(st);
         }
 
@@ -79,7 +120,8 @@ namespace StudyShelf
             var st = g.Save(); RectangleF q = r; bool mir = Unmirror(g, ref q); r = Rectangle.Round(q);
             extra = Direction(text, mir, extra);
             // Preserve* flags: without them Windows ignores clipping and offsets set on the Graphics
-            TextRenderer.DrawText(g, text, f, r, c, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine |
+            if (L.Rtl) DrawRtl(g, text, f, q, c, extra, false);
+            else TextRenderer.DrawText(g, text, f, r, c, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine |
                 TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform | extra);
             g.Restore(st);
         }

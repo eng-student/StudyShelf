@@ -4,7 +4,7 @@ Unicode true
 !include "FileFunc.nsh"
 
 !define APP      "StudyShelf"
-!define VERSION  "3.2"
+!define VERSION  "3.2.1"
 !define EXE      "StudyShelf.exe"
 !define PROGID   "StudyShelf.Document"
 !define UNINST   "Software\Microsoft\Windows\CurrentVersion\Uninstall\StudyShelf"
@@ -20,7 +20,7 @@ BrandingText "${APP} ${VERSION}"
 ShowInstDetails nevershow
 ShowUninstDetails nevershow
 
-VIProductVersion "3.2.0.0"
+VIProductVersion "3.2.1.0"
 VIAddVersionKey "ProductName" "${APP}"
 VIAddVersionKey "FileDescription" "${APP} Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
