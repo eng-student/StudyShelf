@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyShelf : vos cours, un onglet par matière</title>
+<meta name="description" content="Une application Windows gratuite qui ouvre vos fichiers PDF, Word et PowerPoint et les range par matière. Notes, recherche, mode sombre, sans internet.">
+<meta property="og:title" content="StudyShelf : vos cours, un onglet par matière">
+<meta property="og:description" content="Une application Windows gratuite qui ouvre vos fichiers PDF, Word et PowerPoint et les range par matière. Notes, recherche, mode sombre, sans internet.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="paper">
+<header class="wrap">
+  <a class="brand" href="./"><img src="../img/logo.png" alt="">StudyShelf</a>
+  <nav><a lang="en" hreflang="en" href="../">English</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a><a lang="fr" hreflang="fr" href="../fr/" aria-current=page>Français</a></nav>
+</header>
+<div class="hero wrap">
+  <h1>Tous vos cours, avec un onglet par matière</h1>
+  <p class="lead">StudyShelf est une application Windows gratuite. Donnez-lui votre dossier de cours : maths, physique, histoire et les autres se rangent côte à côte, prêts à lire.</p>
+  <div class="actions"><a class="button" data-to="download" href="#install">Télécharger pour Windows</a><a href="#video">Voir la vidéo</a><a data-kofi hidden href="#">Faire un don</a></div>
+  <p class="small">Windows 10 ou 11, 64 bits. 139 Mo. Sans compte, sans publicité.</p>
+</div>
+</div>
+<main>
+<section class="binder-area wrap">
+  <div class="binder">
+    <div class="tabs" role="tablist"><button role="tab" type="button" id="t0" aria-controls="p0" style="--t:#2f55d4">Matières</button><button role="tab" type="button" id="t1" aria-controls="p1" style="--t:#0b7a5b">Recherche</button><button role="tab" type="button" id="t2" aria-controls="p2" style="--t:#b02f66">Notes</button><button role="tab" type="button" id="t3" aria-controls="p3" style="--t:#a94c08">Word</button><button role="tab" type="button" id="t4" aria-controls="p4" style="--t:#6b3fc9">Sombre</button><button role="tab" type="button" id="t5" aria-controls="p5" style="--t:#26324f">Langues</button></div>
+    <div class="sheet" role="tabpanel" id="p0" aria-labelledby="t0" style="--c:#2f55d4">
+      <div class="text"><h2>Chaque dossier devient une matière</h2><p>L’accueil montre toutes vos matières et la page où vous vous êtes arrêté, pour reprendre tout de suite.</p></div>
+      <div class="shot" tabindex="-1"><img src="../img/home-fr.webp" alt="Accueil de StudyShelf en français avec les fichiers récents et huit matières" width="1600" height="800"></div>
+    </div>
+    <div class="sheet" role="tabpanel" id="p1" aria-labelledby="t1" style="--c:#0b7a5b">
+      <div class="text"><h2>Trouvez le mot, puis la page</h2><p>Cherchez dans un fichier, passez d’un chapitre à l’autre, zoomez, copiez du texte ou imprimez.</p></div>
+      <div class="shot" tabindex="-1"><img src="../img/search.webp" alt="Un PDF de physique avec le mot recherché surligné" width="1600" height="800" loading="lazy"></div>
+    </div>
+    <div class="sheet" role="tabpanel" id="p2" aria-labelledby="t2" style="--c:#b02f66">
+      <div class="text"><h2>Écrivez sur vos cours</h2><p>Surlignez une phrase ou collez une note n’importe où. Le PDF d’origine ne change jamais, et vous pouvez en enregistrer une copie avec vos notes.</p></div>
+      <div class="shot" tabindex="-1"><img src="../img/notes.webp" alt="Une phrase surlignée avec une note jaune ouverte" width="1600" height="800" loading="lazy"></div>
+    </div>
+    <div class="sheet" role="tabpanel" id="p3" aria-labelledby="t3" style="--c:#a94c08">
+      <div class="text"><h2>Word et PowerPoint, sans Office</h2><p>Le convertisseur est intégré et marche sans internet. Cliquez sur un fichier .docx ou .pptx : il s’ouvre en PDF.</p></div>
+      <div class="shot" tabindex="-1"><img src="../img/word.webp" alt="Un document Word en arabe ouvert dans StudyShelf" width="1600" height="800" loading="lazy"></div>
+    </div>
+    <div class="sheet" role="tabpanel" id="p4" aria-labelledby="t4" style="--c:#6b3fc9">
+      <div class="text"><h2>Plus doux pour les yeux le soir</h2><p>L’application peut suivre le thème clair ou sombre de Windows, et le mode nuit assombrit aussi les pages.</p></div>
+      <div class="shot" tabindex="-1"><img src="../img/dark.webp" alt="StudyShelf avec son thème sombre" width="1600" height="800" loading="lazy"></div>
+    </div>
+    <div class="sheet" role="tabpanel" id="p5" aria-labelledby="t5" style="--c:#26324f">
+      <div class="text"><h2>Six langues, de droite à gauche aussi</h2><p>Français, arabe, anglais, espagnol, allemand et turc. En arabe, toute la fenêtre est inversée.</p></div>
+      <div class="shot" tabindex="-1"><img src="../img/home-ar.webp" alt="Accueil de StudyShelf en arabe" width="1600" height="800" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section class="film" id="video"><div class="wrap">
+  <div><h2>La démonstration en une minute et demie</h2><p>De l’étagère vide aux notes sur votre premier cours. La vidéo est en anglais.</p></div>
+  <video controls preload="none" poster="../img/poster.jpg"><source src="../studyshelf.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="../studyshelf.vtt"></video>
+</div></section>
+<section id="install"><div class="wrap two"><h2>Installer StudyShelf</h2><ol><li><strong>Téléchargez</strong> StudyShelf-Setup.exe avec le bouton ci-dessus.</li><li><strong>Ouvrez-le.</strong> Windows peut dire qu’il ne connaît pas l’éditeur, car l’application n’est pas encore signée. Si vous l’avez téléchargée depuis cette page, choisissez <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>.</li><li><strong>Choisissez votre dossier de cours.</strong> Chaque dossier qu’il contient devient une matière. C’est tout.</li></ol></div></section>
+<section class="give" data-kofi hidden><div class="wrap"><div><h2>L’application vous a aidé ?</h2><p>StudyShelf est créé par un étudiant et reste gratuit. Pour le soutenir, vous pouvez m’offrir un café. Rien n’est bloqué dans l’application si vous ne donnez pas.</p></div><a class="button" href="#">Faire un don sur Ko-fi</a></div></section>
+<section class="qa"><div class="wrap two"><h2>Questions</h2><div><div><h3>C’est vraiment gratuit ?</h3><p>Oui, entièrement. Le code est ouvert : tout le monde peut le lire, le vérifier et l’améliorer.</p></div><div><h3>Mes fichiers partent-ils sur internet ?</h3><p>Non. StudyShelf n’a ni compte, ni suivi, ni envoi de fichiers. Vos cours et vos notes restent sur votre ordinateur.</p></div><div><h3>Est-ce que mes fichiers sont modifiés ?</h3><p>Jamais quand vous lisez ou prenez des notes. Vous pouvez aussi renommer, déplacer ou supprimer des fichiers depuis l’application ; les fichiers supprimés vont dans la Corbeille.</p></div><div><h3>Quelque chose ne marche pas ?</h3><p><a data-to="issues" href="#install">Signalez-le sur GitHub</a>. Dites où vous avez cliqué et ajoutez une capture d’écran si possible.</p></div></div></div></section>
+</main>
+<footer><div class="wrap">
+  <nav><a data-to="code" href="#install">Code source</a><a data-to="releases" href="#install">Toutes les versions</a><a href="../privacy.html">Confidentialité (en anglais)</a></nav>
+  <p>Logiciel libre sous licence GNU GPL, version 3 ou ultérieure. Il contient PDFium et le moteur de LibreOffice, et n’est ni créé ni approuvé par The Document Foundation.</p>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

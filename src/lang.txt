@@ -1,0 +1,286 @@
+# StudyShelf texts. One per line: English ¦ Arabic ¦ French ¦ Spanish ¦ German ¦ Turkish.  \n = new line, {0} = value.
+Files¦الملفات¦Fichiers¦Archivos¦Dateien¦Dosyalar
+Contents¦المحتويات¦Sommaire¦Índice¦Inhalt¦İçindekiler
+Notes¦الملاحظات¦Notes¦Notas¦Notizen¦Notlar
+Home¦الرئيسية¦Accueil¦Inicio¦Start¦Ana sayfa
+Add files¦إضافة ملفات¦Ajouter des fichiers¦Añadir archivos¦Dateien hinzufügen¦Dosya ekle
+Add files…¦إضافة ملفات…¦Ajouter des fichiers…¦Añadir archivos…¦Dateien hinzufügen…¦Dosya ekle…
+Add files here…¦إضافة ملفات هنا…¦Ajouter des fichiers ici…¦Añadir archivos aquí…¦Dateien hier hinzufügen…¦Buraya dosya ekle…
+Add files to “{0}”…¦إضافة ملفات إلى «{0}»…¦Ajouter des fichiers à « {0} »…¦Añadir archivos a «{0}»…¦Dateien zu „{0}“ hinzufügen…¦“{0}” dersine dosya ekle…
+Add files to {0}¦إضافة ملفات إلى {0}¦Ajouter des fichiers à {0}¦Añadir archivos a {0}¦Dateien zu {0} hinzufügen¦{0} klasörüne dosya ekle
+Add files to a subject¦إضافة ملفات إلى مادة¦Ajouter des fichiers à une matière¦Añadir archivos a una asignatura¦Dateien zu einem Fach hinzufügen¦Bir derse dosya ekle
+Add files to another subject¦إضافة ملفات إلى مادة أخرى¦Ajouter des fichiers à une autre matière¦Añadir archivos a otra asignatura¦Dateien zu einem anderen Fach hinzufügen¦Başka bir derse dosya ekle
+Add files or a new folder to this subject¦إضافة ملفات أو مجلد جديد إلى هذه المادة¦Ajouter des fichiers ou un dossier à cette matière¦Añadir archivos o una carpeta a esta asignatura¦Dateien oder einen Ordner zu diesem Fach hinzufügen¦Bu derse dosya veya klasör ekle
+New subject or folder¦مادة جديدة أو مجلد جديد¦Nouvelle matière ou nouveau dossier¦Nueva asignatura o carpeta¦Neues Fach oder neuer Ordner¦Yeni ders veya klasör
+New subject¦مادة جديدة¦Nouvelle matière¦Nueva asignatura¦Neues Fach¦Yeni ders
+New subject…¦مادة جديدة…¦Nouvelle matière…¦Nueva asignatura…¦Neues Fach…¦Yeni ders…
+New folder¦مجلد جديد¦Nouveau dossier¦Nueva carpeta¦Neuer Ordner¦Yeni klasör
+New folder…¦مجلد جديد…¦Nouveau dossier…¦Nueva carpeta…¦Neuer Ordner…¦Yeni klasör…
+New folder inside…¦مجلد جديد بالداخل…¦Nouveau dossier à l’intérieur…¦Nueva carpeta dentro…¦Neuer Unterordner…¦İçine yeni klasör…
+New folder in “{0}”…¦مجلد جديد في «{0}»…¦Nouveau dossier dans « {0} »…¦Nueva carpeta en «{0}»…¦Neuer Ordner in „{0}“…¦“{0}” içinde yeni klasör…
+New folder in this subject¦مجلد جديد في هذه المادة¦Nouveau dossier dans cette matière¦Nueva carpeta en esta asignatura¦Neuer Ordner in diesem Fach¦Bu derste yeni klasör
+Add a folder from your PC…¦إضافة مجلد من حاسوبك…¦Ajouter un dossier de votre PC…¦Añadir una carpeta de tu PC…¦Ordner von deinem PC hinzufügen…¦Bilgisayarından klasör ekle…
+Add a folder…¦إضافة مجلد…¦Ajouter un dossier…¦Añadir una carpeta…¦Ordner hinzufügen…¦Klasör ekle…
+Open a file without adding it…¦فتح ملف دون إضافته…¦Ouvrir un fichier sans l’ajouter…¦Abrir un archivo sin añadirlo…¦Datei öffnen, ohne sie hinzuzufügen…¦Eklemeden dosya aç…
+Settings and more¦الإعدادات والمزيد¦Paramètres et plus¦Ajustes y más¦Einstellungen und mehr¦Ayarlar ve daha fazlası
+Filter files…¦تصفية الملفات…¦Filtrer les fichiers…¦Filtrar archivos…¦Dateien filtern…¦Dosyaları filtrele…
+Filter files¦تصفية الملفات¦Filtrer les fichiers¦Filtrar archivos¦Dateien filtern¦Dosyaları filtrele
+Save your notes as a PDF copy or a text file¦احفظ ملاحظاتك في نسخة PDF أو في ملف نصي¦Enregistrer vos notes dans une copie PDF ou un fichier texte¦Guarda tus notas en una copia PDF o un archivo de texto¦Notizen als PDF-Kopie oder Textdatei speichern¦Notlarını PDF kopyası veya metin dosyası olarak kaydet
+Export notes…¦تصدير الملاحظات…¦Exporter les notes…¦Exportar notas…¦Notizen exportieren…¦Notları dışa aktar…
+Open¦فتح¦Ouvrir¦Abrir¦Öffnen¦Aç
+Show in File Explorer¦إظهار في مستكشف الملفات¦Afficher dans l’Explorateur de fichiers¦Mostrar en el Explorador de archivos¦Im Explorer anzeigen¦Dosya Gezgini’nde göster
+Open in File Explorer¦فتح في مستكشف الملفات¦Ouvrir dans l’Explorateur de fichiers¦Abrir en el Explorador de archivos¦Im Explorer öffnen¦Dosya Gezgini’nde aç
+Open folder in File Explorer¦فتح المجلد في مستكشف الملفات¦Ouvrir le dossier dans l’Explorateur¦Abrir la carpeta en el Explorador de archivos¦Ordner im Explorer öffnen¦Klasörü Dosya Gezgini’nde aç
+Remove from Continue reading¦إزالة من «متابعة القراءة»¦Retirer de « Reprendre la lecture »¦Quitar de «Seguir leyendo»¦Aus „Weiterlesen“ entfernen¦“Okumaya devam et” listesinden kaldır
+Remove from StudyShelf¦إزالة من StudyShelf¦Retirer de StudyShelf¦Quitar de StudyShelf¦Aus StudyShelf entfernen¦StudyShelf’ten kaldır
+Remove “{0}” from StudyShelf¦إزالة «{0}» من StudyShelf¦Retirer « {0} » de StudyShelf¦Quitar «{0}» de StudyShelf¦„{0}“ aus StudyShelf entfernen¦“{0}” klasörünü StudyShelf’ten kaldır
+Show / hide the file list¦إظهار أو إخفاء قائمة الملفات¦Afficher / masquer la liste des fichiers¦Mostrar u ocultar la lista de archivos¦Dateiliste ein- / ausblenden¦Dosya listesini göster / gizle
+Go back¦رجوع¦Retour¦Volver¦Zurück¦Geri dön
+Go to page¦الانتقال إلى صفحة¦Aller à la page¦Ir a la página¦Gehe zu Seite¦Sayfaya git
+Zoom out¦تصغير¦Zoom arrière¦Alejar¦Verkleinern¦Uzaklaştır
+Zoom in¦تكبير¦Zoom avant¦Acercar¦Vergrößern¦Yakınlaştır
+Zoom options¦خيارات التكبير¦Options de zoom¦Opciones de zoom¦Zoomoptionen¦Yakınlaştırma seçenekleri
+Fit width¦ملاءمة العرض¦Ajuster à la largeur¦Ajustar al ancho¦An Breite anpassen¦Genişliğe sığdır
+Fit page¦ملاءمة الصفحة¦Page entière¦Ajustar a la página¦Ganze Seite¦Sayfaya sığdır
+Width¦العرض¦Largeur¦Ancho¦Breite¦Genişlik
+Page¦الصفحة¦Page¦Página¦Seite¦Sayfa
+Add a note: click this, then click anywhere on the page (Ctrl+Shift+M).\nTo highlight, just select text.¦إضافة ملاحظة: انقر هنا ثم انقر في أي مكان على الصفحة (Ctrl+Shift+M).\nلتمييز النص، حدده فقط.¦Ajouter une note : cliquez ici, puis n’importe où sur la page (Ctrl+Shift+M).\nPour surligner, sélectionnez du texte.¦Añadir una nota: haz clic aquí y luego en cualquier lugar de la página (Ctrl+Shift+M).\nPara resaltar, selecciona texto.¦Notiz hinzufügen: hier klicken, dann auf eine Stelle der Seite (Ctrl+Shift+M).\nZum Markieren einfach Text auswählen.¦Not ekle: buraya, sonra sayfada istediğin yere tıkla (Ctrl+Shift+M).\nVurgulamak için metni seçmen yeterli.
+Click where you want the note¦انقر حيث تريد وضع الملاحظة¦Cliquez là où vous voulez la note¦Haz clic donde quieras la nota¦Klicke dorthin, wo die Notiz stehen soll¦Notu koymak istediğin yere tıkla
+Night mode pages¦صفحات الوضع الليلي¦Pages en mode nuit¦Páginas en modo noche¦Seiten im Nachtmodus¦Gece modunda sayfalar
+Find in document¦بحث في المستند¦Rechercher¦Buscar¦Suchen¦Belgede ara
+Previous match¦النتيجة السابقة¦Résultat précédent¦Resultado anterior¦Vorheriger Treffer¦Önceki sonuç
+Next match¦النتيجة التالية¦Résultat suivant¦Resultado siguiente¦Nächster Treffer¦Sonraki sonuç
+More: print, save, open in its program…¦المزيد: طباعة، حفظ، فتح في برنامجه…¦Plus : imprimer, enregistrer, ouvrir dans son programme…¦Más: imprimir, guardar, abrir en su programa…¦Mehr: drucken, speichern, im eigenen Programm öffnen…¦Daha fazla: yazdır, kaydet, kendi programında aç…
+Opened files¦الملفات المفتوحة¦Fichiers ouverts¦Archivos abiertos¦Geöffnete Dateien¦Açılan dosyalar
+No PDF, Word or PowerPoint files in this folder yet.\nFiles you add to it will show up here.¦لا توجد ملفات PDF أو Word أو PowerPoint في هذا المجلد بعد.\nستظهر هنا الملفات التي تضيفها إليه.¦Pas encore de fichiers PDF, Word ou PowerPoint dans ce dossier.\nLes fichiers que vous y ajoutez apparaîtront ici.¦Todavía no hay archivos PDF, Word o PowerPoint en esta carpeta.\nLos que añadas aparecerán aquí.¦In diesem Ordner sind noch keine PDF-, Word- oder PowerPoint-Dateien.\nHinzugefügte Dateien erscheinen hier.¦Bu klasörde henüz PDF, Word veya PowerPoint dosyası yok.\nEklediğin dosyalar burada görünür.
+No files match “{0}”¦لا توجد ملفات تطابق «{0}»¦Aucun fichier ne correspond à « {0} »¦Ningún archivo coincide con «{0}»¦Keine Dateien passen zu „{0}“¦“{0}” ile eşleşen dosya yok
+Open a file to see its contents.¦افتح ملفا لرؤية محتوياته.¦Ouvrez un fichier pour voir son sommaire.¦Abre un archivo para ver su índice.¦Öffne eine Datei, um ihren Inhalt zu sehen.¦İçindekileri görmek için bir dosya aç.
+This document has no table of contents.¦هذا المستند ليس له فهرس محتويات.¦Ce document n’a pas de sommaire.¦Este documento no tiene índice.¦Dieses Dokument hat kein Inhaltsverzeichnis.¦Bu belgenin içindekiler listesi yok.
+Open a file to see its notes.¦افتح ملفا لرؤية ملاحظاته.¦Ouvrez un fichier pour voir ses notes.¦Abre un archivo para ver sus notas.¦Öffne eine Datei, um ihre Notizen zu sehen.¦Notlarını görmek için bir dosya aç.
+No notes yet.\n\nSelect text to highlight it, or use the note button in the toolbar to stick a note anywhere on the page.¦لا توجد ملاحظات بعد.\n\nحدد نصا لتمييزه، أو استخدم زر الملاحظة في شريط الأدوات لوضع ملاحظة في أي مكان على الصفحة.¦Pas encore de notes.\n\nSélectionnez du texte pour le surligner, ou utilisez le bouton note de la barre d’outils pour coller une note sur la page.¦Todavía no hay notas.\n\nSelecciona texto para resaltarlo o usa el botón de nota de la barra para pegar una nota en la página.¦Noch keine Notizen.\n\nWähle Text aus, um ihn zu markieren, oder klebe mit der Notiz-Schaltfläche eine Notiz auf die Seite.¦Henüz not yok.\n\nVurgulamak için metin seç veya araç çubuğundaki not düğmesiyle sayfaya not yapıştır.
+Drop to open¦أفلت للفتح¦Déposez pour ouvrir¦Suelta para abrir¦Zum Öffnen ablegen¦Açmak için bırak
+Drop to add¦أفلت للإضافة¦Déposez pour ajouter¦Suelta para añadir¦Zum Hinzufügen ablegen¦Eklemek için bırak
+Drop to add to “{0}”¦أفلت للإضافة إلى «{0}»¦Déposez pour ajouter à « {0} »¦Suelta para añadir a «{0}»¦Ablegen, um zu „{0}“ hinzuzufügen¦“{0}” dersine eklemek için bırak
+Drop into “{0}”¦أفلت داخل «{0}»¦Déposer dans « {0} »¦Soltar en «{0}»¦In „{0}“ ablegen¦“{0}” içine bırak
+Drop to add this folder to your shelf¦أفلت لإضافة هذا المجلد إلى رفك¦Déposez pour ajouter ce dossier¦Suelta para añadir esta carpeta¦Ablegen, um diesen Ordner hinzuzufügen¦Bu klasörü eklemek için bırak
+or drop on the file list to add to “{0}”¦أو أفلت على قائمة الملفات للإضافة إلى «{0}»¦ou sur la liste des fichiers pour ajouter à « {0} »¦o sobre la lista de archivos para añadir a «{0}»¦oder auf die Dateiliste, um zu „{0}“ hinzuzufügen¦veya “{0}” dersine eklemek için dosya listesine bırak
+Folders become subject tabs · files open right away¦المجلدات تصبح مواد · والملفات تفتح فورا¦Les dossiers deviennent des matières · les fichiers s’ouvrent aussitôt¦Las carpetas se convierten en asignaturas · los archivos se abren al momento¦Ordner werden zu Fächern · Dateien öffnen sich sofort¦Klasörler ders olur · dosyalar hemen açılır
+Files you opened directly¦ملفات فتحتها مباشرة¦Fichiers ouverts directement¦Archivos que abriste directamente¦Direkt geöffnete Dateien¦Doğrudan açtığın dosyalar
+Highlight removed¦أزيل التمييز¦Surlignage supprimé¦Resaltado eliminado¦Markierung entfernt¦Vurgu kaldırıldı
+Note deleted¦حذفت الملاحظة¦Note supprimée¦Nota eliminada¦Notiz gelöscht¦Not silindi
+Ctrl+Z to undo¦Ctrl+Z للتراجع¦Ctrl+Z pour annuler¦Ctrl+Z para deshacer¦Ctrl+Z zum Rückgängigmachen¦Geri almak için Ctrl+Z
+Restored¦تمت الاستعادة¦Restauré¦Restaurado¦Wiederhergestellt¦Geri yüklendi
+Go to it¦الانتقال إليها¦Y aller¦Ir a ella¦Dorthin springen¦Ona git
+Edit note¦تعديل الملاحظة¦Modifier la note¦Editar nota¦Notiz bearbeiten¦Notu düzenle
+Add a note¦إضافة ملاحظة¦Ajouter une note¦Añadir una nota¦Notiz hinzufügen¦Not ekle
+Add a note here¦إضافة ملاحظة هنا¦Ajouter une note ici¦Añadir una nota aquí¦Hier eine Notiz hinzufügen¦Buraya not ekle
+Add a sticky note¦إضافة ملاحظة لاصقة¦Ajouter une note collée¦Añadir una nota adhesiva¦Haftnotiz hinzufügen¦Yapışkan not ekle
+Remove highlight¦إزالة التمييز¦Supprimer le surlignage¦Quitar resaltado¦Markierung entfernen¦Vurguyu kaldır
+Delete note¦حذف الملاحظة¦Supprimer la note¦Eliminar nota¦Notiz löschen¦Notu sil
+Colour¦اللون¦Couleur¦Color¦Farbe¦Renk
+COLOUR¦اللون¦COULEUR¦COLOR¦FARBE¦RENK
+Yellow¦أصفر¦Jaune¦Amarillo¦Gelb¦Sarı
+Green¦أخضر¦Vert¦Verde¦Grün¦Yeşil
+Blue¦أزرق¦Bleu¦Azul¦Blau¦Mavi
+Pink¦وردي¦Rose¦Rosa¦Rosa¦Pembe
+Orange¦برتقالي¦Orange¦Naranja¦Orange¦Turuncu
+Violet¦بنفسجي¦Violet¦Violeta¦Violett¦Mor
+Amber¦كهرماني¦Ambre¦Ámbar¦Bernstein¦Kehribar
+Teal¦أزرق مخضر¦Bleu canard¦Verde azulado¦Blaugrün¦Camgöbeği
+Red¦أحمر¦Rouge¦Rojo¦Rot¦Kırmızı
+Indigo¦نيلي¦Indigo¦Índigo¦Indigo¦Çivit mavisi
+Lime¦ليموني¦Citron vert¦Lima¦Limette¦Limon yeşili
+Save a PDF copy with my notes…¦حفظ نسخة PDF مع ملاحظاتي…¦Enregistrer une copie PDF avec mes notes…¦Guardar una copia PDF con mis notas…¦PDF-Kopie mit meinen Notizen speichern…¦Notlarımla PDF kopyası kaydet…
+Save notes as a text file…¦حفظ الملاحظات في ملف نصي…¦Enregistrer les notes en fichier texte…¦Guardar notas como archivo de texto…¦Notizen als Textdatei speichern…¦Notları metin dosyası olarak kaydet…
+Save a PDF copy…¦حفظ نسخة PDF…¦Enregistrer une copie PDF…¦Guardar una copia PDF…¦PDF-Kopie speichern…¦PDF kopyası kaydet…
+Copy all notes¦نسخ كل الملاحظات¦Copier toutes les notes¦Copiar todas las notas¦Alle Notizen kopieren¦Tüm notları kopyala
+Notes copied¦نسخت الملاحظات¦Notes copiées¦Notas copiadas¦Notizen kopiert¦Notlar kopyalandı
+with notes¦مع الملاحظات¦avec notes¦con notas¦mit Notizen¦notlarla
+Text file¦ملف نصي¦Fichier texte¦Archivo de texto¦Textdatei¦Metin dosyası
+Documents¦المستندات¦Documents¦Documentos¦Dokumente¦Belgeler
+All files¦كل الملفات¦Tous les fichiers¦Todos los archivos¦Alle Dateien¦Tüm dosyalar
+Saved {0}¦تم حفظ {0}¦{0} enregistré¦Guardado: {0}¦{0} gespeichert¦{0} kaydedildi
+notes show in any PDF reader¦تظهر الملاحظات في أي قارئ PDF¦les notes s’affichent dans tout lecteur PDF¦las notas se ven en cualquier lector de PDF¦die Notizen erscheinen in jedem PDF-Reader¦notlar her PDF okuyucuda görünür
+Couldn’t save¦تعذر الحفظ¦Enregistrement impossible¦No se pudo guardar¦Speichern nicht möglich¦Kaydedilemedi
+Choose your school folder (one folder per subject inside)¦اختر مجلد دراستك (بداخله مجلد لكل مادة)¦Choisissez votre dossier d’école (un dossier par matière à l’intérieur)¦Elige tu carpeta de estudios (con una carpeta por asignatura)¦Wähle deinen Schulordner (mit einem Ordner pro Fach)¦Okul klasörünü seç (içinde her ders için bir klasör)
+Added {0} from “{1}”¦أضيف {0} من «{1}»¦Ajouté : {0} depuis « {1} »¦Añadido: {0} de «{1}»¦Hinzugefügt: {0} aus „{1}“¦“{1}” klasöründen {0} eklendi
+pick a subject to start¦اختر مادة للبدء¦choisissez une matière pour commencer¦elige una asignatura para empezar¦wähle ein Fach, um zu beginnen¦başlamak için bir ders seç
+That folder is already on your shelf¦هذا المجلد موجود على رفك بالفعل¦Ce dossier est déjà dans StudyShelf¦Esa carpeta ya está en StudyShelf¦Dieser Ordner ist schon in StudyShelf¦Bu klasör zaten StudyShelf’te
+Removed “{0}” from StudyShelf (your files are untouched)¦أزيل «{0}» من StudyShelf (لم تتغير ملفاتك)¦« {0} » retiré de StudyShelf (vos fichiers sont intacts)¦«{0}» se quitó de StudyShelf (tus archivos no cambian)¦„{0}“ aus StudyShelf entfernt (deine Dateien bleiben unverändert)¦“{0}” StudyShelf’ten kaldırıldı (dosyaların aynen duruyor)
+Rename subject…¦إعادة تسمية المادة…¦Renommer la matière…¦Cambiar nombre de la asignatura…¦Fach umbenennen…¦Dersi yeniden adlandır…
+Rename…¦إعادة تسمية…¦Renommer…¦Cambiar nombre…¦Umbenennen…¦Yeniden adlandır…
+Rename¦إعادة تسمية¦Renommer¦Cambiar nombre¦Umbenennen¦Yeniden adlandır
+Rename folder¦إعادة تسمية المجلد¦Renommer le dossier¦Cambiar nombre de la carpeta¦Ordner umbenennen¦Klasörü yeniden adlandır
+Rename file¦إعادة تسمية الملف¦Renommer le fichier¦Cambiar nombre del archivo¦Datei umbenennen¦Dosyayı yeniden adlandır
+Renamed to “{0}”¦أصبح الاسم «{0}»¦Renommé en « {0} »¦Nuevo nombre: «{0}»¦In „{0}“ umbenannt¦Yeni ad: “{0}”
+Couldn’t rename¦تعذرت إعادة التسمية¦Impossible de renommer¦No se pudo cambiar el nombre¦Umbenennen nicht möglich¦Yeniden adlandırılamadı
+Something with that name already exists here.¦يوجد هنا عنصر بهذا الاسم بالفعل.¦Ce nom existe déjà ici.¦Ya existe algo con ese nombre aquí.¦Hier gibt es schon etwas mit diesem Namen.¦Burada bu adda bir öğe zaten var.
+Convert all Word / PowerPoint files now¦تحويل كل ملفات Word و PowerPoint الآن¦Convertir tous les fichiers Word / PowerPoint maintenant¦Convertir ahora todos los archivos Word / PowerPoint¦Alle Word- / PowerPoint-Dateien jetzt umwandeln¦Tüm Word / PowerPoint dosyalarını şimdi dönüştür
+Hide this subject¦إخفاء هذه المادة¦Masquer cette matière¦Ocultar esta asignatura¦Dieses Fach ausblenden¦Bu dersi gizle
+“{0}” is hidden · show it again from Settings → Hidden subjects¦أخفيت «{0}» · يمكنك إظهارها من الإعدادات، المواد المخفية¦« {0} » est masquée · réaffichez-la depuis Paramètres → Matières masquées¦«{0}» está oculta · muéstrala desde Ajustes → Asignaturas ocultas¦„{0}“ ist ausgeblendet · wieder anzeigen über Einstellungen → Ausgeblendete Fächer¦“{0}” gizlendi · Ayarlar → Gizli dersler’den geri getirebilirsin
+Move subject folder to the Recycle Bin…¦نقل مجلد المادة إلى سلة المحذوفات…¦Mettre le dossier de la matière à la Corbeille…¦Mover la carpeta de la asignatura a la Papelera…¦Fachordner in den Papierkorb verschieben…¦Ders klasörünü Geri Dönüşüm Kutusu’na taşı…
+Move to the Recycle Bin…¦نقل إلى سلة المحذوفات…¦Mettre à la Corbeille…¦Mover a la Papelera…¦In den Papierkorb verschieben…¦Geri Dönüşüm Kutusu’na taşı…
+Move to Recycle Bin¦نقل إلى سلة المحذوفات¦Mettre à la Corbeille¦Mover a la Papelera¦In den Papierkorb verschieben¦Geri Dönüşüm Kutusu’na taşı
+Move the folder “{0}” and everything in it to the Recycle Bin?¦هل تريد نقل المجلد «{0}» وكل ما فيه إلى سلة المحذوفات؟¦Mettre le dossier « {0} » et tout son contenu à la Corbeille ?¦¿Mover la carpeta «{0}» y todo su contenido a la Papelera?¦Den Ordner „{0}“ mit allem darin in den Papierkorb verschieben?¦“{0}” klasörü ve içindeki her şey Geri Dönüşüm Kutusu’na taşınsın mı?
+Move “{0}” to the Recycle Bin?¦هل تريد نقل «{0}» إلى سلة المحذوفات؟¦Mettre « {0} » à la Corbeille ?¦¿Mover «{0}» a la Papelera?¦„{0}“ in den Papierkorb verschieben?¦“{0}” Geri Dönüşüm Kutusu’na taşınsın mı?
+You can restore it from the Recycle Bin later.¦يمكنك استعادته لاحقا من سلة المحذوفات.¦Vous pourrez le restaurer depuis la Corbeille.¦Podrás restaurarlo desde la Papelera.¦Du kannst es später aus dem Papierkorb wiederherstellen.¦Daha sonra Geri Dönüşüm Kutusu’ndan geri yükleyebilirsin.
+Couldn’t move it to the Recycle Bin¦تعذر النقل إلى سلة المحذوفات¦Impossible de mettre à la Corbeille¦No se pudo mover a la Papelera¦Verschieben in den Papierkorb nicht möglich¦Geri Dönüşüm Kutusu’na taşınamadı
+Moved “{0}” to the Recycle Bin¦نقل «{0}» إلى سلة المحذوفات¦« {0} » mis à la Corbeille¦«{0}» se movió a la Papelera¦„{0}“ in den Papierkorb verschoben¦“{0}” Geri Dönüşüm Kutusu’na taşındı
+Clear this list¦مسح هذه القائمة¦Vider cette liste¦Vaciar esta lista¦Diese Liste leeren¦Bu listeyi temizle
+Open files¦فتح ملفات¦Ouvrir des fichiers¦Abrir archivos¦Dateien öffnen¦Dosya aç
+This file was moved or deleted.¦نقل هذا الملف أو حذف.¦Ce fichier a été déplacé ou supprimé.¦Este archivo se movió o se eliminó.¦Diese Datei wurde verschoben oder gelöscht.¦Bu dosya taşınmış veya silinmiş.
+Turning “{0}” into a PDF…\n\nThis only happens the first time you open it.¦جار تحويل «{0}» إلى PDF…\n\nيحدث هذا عند فتحه أول مرة فقط.¦Conversion de « {0} » en PDF…\n\nCela n’arrive qu’à la première ouverture.¦Convirtiendo «{0}» en PDF…\n\nSolo ocurre la primera vez que lo abres.¦„{0}“ wird in ein PDF umgewandelt…\n\nDas passiert nur beim ersten Öffnen.¦“{0}” PDF’e dönüştürülüyor…\n\nBu yalnızca ilk açılışta olur.
+Couldn’t convert “{0}”.¦تعذر تحويل «{0}».¦Impossible de convertir « {0} ».¦No se pudo convertir «{0}».¦„{0}“ konnte nicht umgewandelt werden.¦“{0}” dönüştürülemedi.
+Click here to try again¦انقر هنا للمحاولة مجددا¦Cliquez ici pour réessayer¦Haz clic aquí para reintentar¦Hier klicken, um es erneut zu versuchen¦Yeniden denemek için buraya tıkla
+or use … → “Open in its own program”¦أو استخدم … ثم «فتح في برنامجه الخاص»¦ou utilisez … → « Ouvrir dans son programme »¦o usa … → «Abrir en su programa»¦oder nutze … → „Im eigenen Programm öffnen“¦veya … → “Kendi programında aç” seçeneğini kullan
+Open in its own program¦فتح في برنامجه الخاص¦Ouvrir dans son programme¦Abrir en su programa¦Im eigenen Programm öffnen¦Kendi programında aç
+This PDF is password protected.¦هذا الملف محمي بكلمة مرور.¦Ce PDF est protégé par un mot de passe.¦Este PDF está protegido con contraseña.¦Dieses PDF ist passwortgeschützt.¦Bu PDF parola korumalı.
+Couldn’t open “{0}”.\nThe file may be damaged.¦تعذر فتح «{0}».\nقد يكون الملف تالفا.¦Impossible d’ouvrir « {0} ».\nLe fichier est peut-être endommagé.¦No se pudo abrir «{0}».\nEl archivo puede estar dañado.¦„{0}“ konnte nicht geöffnet werden.\nDie Datei ist möglicherweise beschädigt.¦“{0}” açılamadı.\nDosya bozuk olabilir.
+Couldn’t open “{0}”.\nThe file may be damaged or in use by another program.¦تعذر فتح «{0}».\nقد يكون الملف تالفا أو مستخدما في برنامج آخر.¦Impossible d’ouvrir « {0} ».\nLe fichier est peut-être endommagé ou utilisé par un autre programme.¦No se pudo abrir «{0}».\nEl archivo puede estar dañado o en uso por otro programa.¦„{0}“ konnte nicht geöffnet werden.\nDie Datei ist möglicherweise beschädigt oder wird von einem anderen Programm verwendet.¦“{0}” açılamadı.\nDosya bozuk veya başka bir programda açık olabilir.
+Everything in “{0}” is already converted¦كل ما في «{0}» محول بالفعل¦Tout est déjà converti dans « {0} »¦Todo en «{0}» ya está convertido¦In „{0}“ ist schon alles umgewandelt¦“{0}” içindeki her şey zaten dönüştürülmüş
+Converting in the background: {0}¦جار التحويل في الخلفية: {0}¦Conversion en arrière-plan : {0}¦Convirtiendo en segundo plano: {0}¦Umwandlung im Hintergrund: {0}¦Arka planda dönüştürülüyor: {0}
+Delete all converted PDFs? They are re-created when you open the files again.\nYour original files are not touched.¦هل تريد حذف كل ملفات PDF المحولة؟ سيعاد إنشاؤها عند فتح الملفات مجددا.\nلن تتغير ملفاتك الأصلية.¦Supprimer tous les PDF convertis ? Ils seront recréés à la prochaine ouverture.\nVos fichiers d’origine ne sont pas modifiés.¦¿Eliminar todos los PDF convertidos? Se vuelven a crear al abrir los archivos.\nTus archivos originales no cambian.¦Alle umgewandelten PDFs löschen? Sie werden beim nächsten Öffnen neu erstellt.\nDeine Originaldateien bleiben unverändert.¦Dönüştürülen tüm PDF’ler silinsin mi? Dosyaları açtığında yeniden oluşturulurlar.\nÖzgün dosyalarına dokunulmaz.
+Converted PDFs cleared¦حذفت ملفات PDF المحولة¦PDF convertis supprimés¦PDF convertidos eliminados¦Umgewandelte PDFs gelöscht¦Dönüştürülen PDF’ler silindi
+{0} already exists. Replace it?¦{0} موجود بالفعل. هل تريد استبداله؟¦{0} existe déjà. Le remplacer ?¦{0} ya existe. ¿Reemplazarlo?¦{0} gibt es schon. Ersetzen?¦{0} zaten var. Değiştirilsin mi?
+Couldn’t convert: {0}¦تعذر التحويل: {0}¦Conversion impossible : {0}¦No se pudo convertir: {0}¦Umwandlung nicht möglich: {0}¦Dönüştürülemedi: {0}
+Save PDF next to the original¦حفظ ملف PDF بجانب الأصل¦Enregistrer le PDF à côté de l’original¦Guardar el PDF junto al original¦PDF neben dem Original speichern¦PDF’i özgün dosyanın yanına kaydet
+Convert again¦إعادة التحويل¦Convertir à nouveau¦Convertir de nuevo¦Erneut umwandeln¦Yeniden dönüştür
+Reset reading progress¦إعادة ضبط تقدم القراءة¦Réinitialiser la progression¦Restablecer el progreso de lectura¦Lesefortschritt zurücksetzen¦Okuma ilerlemesini sıfırla
+Remove from this list¦إزالة من هذه القائمة¦Retirer de cette liste¦Quitar de esta lista¦Aus dieser Liste entfernen¦Bu listeden kaldır
+Couldn’t create the subject¦تعذر إنشاء المادة¦Impossible de créer la matière¦No se pudo crear la asignatura¦Fach konnte nicht erstellt werden¦Ders oluşturulamadı
+Couldn’t create the folder¦تعذر إنشاء المجلد¦Impossible de créer le dossier¦No se pudo crear la carpeta¦Ordner konnte nicht erstellt werden¦Klasör oluşturulamadı
+Created “{0}” · add files with + or drop them on the list¦أنشئت «{0}» · أضف الملفات بزر + أو أفلتها على القائمة¦« {0} » créée · ajoutez des fichiers avec + ou déposez-les sur la liste¦«{0}» creada · añade archivos con + o suéltalos en la lista¦„{0}“ erstellt · Dateien mit + hinzufügen oder auf die Liste ziehen¦“{0}” oluşturuldu · dosyaları + ile ekle veya listeye bırak
+Inside “{0}”, for example a chapter or a term.¦داخل «{0}»، مثل فصل من الكتاب أو من السنة.¦Dans « {0} », par exemple un chapitre ou un trimestre.¦Dentro de «{0}», por ejemplo un tema o un trimestre.¦In „{0}“, zum Beispiel ein Kapitel oder ein Halbjahr.¦“{0}” içinde, örneğin bir ünite veya dönem.
+Create¦إنشاء¦Créer¦Crear¦Erstellen¦Oluştur
+There is already a folder with that name.¦يوجد مجلد بهذا الاسم بالفعل.¦Un dossier porte déjà ce nom.¦Ya existe una carpeta con ese nombre.¦Es gibt schon einen Ordner mit diesem Namen.¦Bu adda bir klasör zaten var.
+There is already a folder called “{0}” there.¦يوجد هناك مجلد باسم «{0}» بالفعل.¦Un dossier « {0} » existe déjà à cet endroit.¦Ya existe allí una carpeta llamada «{0}».¦Dort gibt es schon einen Ordner namens „{0}“.¦Orada “{0}” adında bir klasör zaten var.
+Created folder “{0}” · drop files onto it to fill it¦أنشئ المجلد «{0}» · أفلت عليه الملفات لملئه¦Dossier « {0} » créé · déposez-y des fichiers¦Carpeta «{0}» creada · suelta archivos encima para llenarla¦Ordner „{0}“ erstellt · ziehe Dateien darauf¦“{0}” klasörü oluşturuldu · doldurmak için üzerine dosya bırak
+Adding to “{0}”…¦جار الإضافة إلى «{0}»…¦Ajout à « {0} »…¦Añadiendo a «{0}»…¦Wird zu „{0}“ hinzugefügt…¦“{0}” içine ekleniyor…
+Couldn’t add: {0}¦تعذرت الإضافة: {0}¦Ajout impossible : {0}¦No se pudo añadir: {0}¦Hinzufügen nicht möglich: {0}¦Eklenemedi: {0}
+Those files are already in “{0}”¦هذه الملفات موجودة في «{0}» بالفعل¦Ces fichiers sont déjà dans « {0} »¦Esos archivos ya están en «{0}»¦Diese Dateien sind schon in „{0}“¦Bu dosyalar zaten “{0}” içinde
+Added {0} to “{1}”¦أضيف {0} إلى «{1}»¦{0} ajoutés à « {1} »¦Añadido a «{1}»: {0}¦{0} zu „{1}“ hinzugefügt¦“{1}” içine {0} eklendi
+Appearance¦المظهر¦Apparence¦Apariencia¦Aussehen¦Görünüm
+Language¦اللغة¦Langue¦Idioma¦Sprache¦Dil
+Match Windows¦مثل Windows¦Comme Windows¦Igual que Windows¦Wie Windows¦Windows ile aynı
+Light¦فاتح¦Clair¦Claro¦Hell¦Açık
+Dark¦داكن¦Sombre¦Oscuro¦Dunkel¦Koyu
+Recent files¦الملفات الأخيرة¦Fichiers récents¦Archivos recientes¦Zuletzt verwendet¦Son dosyalar
+(nothing yet)¦(لا شيء بعد)¦(rien pour l’instant)¦(nada todavía)¦(noch nichts)¦(henüz yok)
+Open a file¦فتح ملف¦Ouvrir un fichier¦Abrir un archivo¦Datei öffnen¦Dosya aç
+Open a file…¦فتح ملف…¦Ouvrir un fichier…¦Abrir un archivo…¦Datei öffnen…¦Dosya aç…
+Your folders¦مجلداتك¦Vos dossiers¦Tus carpetas¦Deine Ordner¦Klasörlerin
+Hidden subjects¦المواد المخفية¦Matières masquées¦Asignaturas ocultas¦Ausgeblendete Fächer¦Gizli dersler
+Show “{0}”¦إظهار «{0}»¦Afficher « {0} »¦Mostrar «{0}»¦„{0}“ anzeigen¦“{0}” göster
+Refresh¦تحديث¦Actualiser¦Actualizar¦Aktualisieren¦Yenile
+Refresh folders¦تحديث المجلدات¦Actualiser les dossiers¦Actualizar carpetas¦Ordner aktualisieren¦Klasörleri yenile
+Pre-convert Word / PowerPoint files in the background¦تحويل ملفات Word و PowerPoint مسبقا في الخلفية¦Convertir d’avance les fichiers Word / PowerPoint¦Convertir por adelantado los archivos Word / PowerPoint¦Word- / PowerPoint-Dateien im Voraus umwandeln¦Word / PowerPoint dosyalarını önceden dönüştür
+New Word / PowerPoint files will be converted ahead of time¦ستحول ملفات Word و PowerPoint الجديدة مسبقا¦Les nouveaux fichiers Word / PowerPoint seront convertis d’avance¦Los archivos nuevos de Word / PowerPoint se convertirán por adelantado¦Neue Word- / PowerPoint-Dateien werden im Voraus umgewandelt¦Yeni Word / PowerPoint dosyaları önceden dönüştürülecek
+Files will be converted when you open them¦ستحول الملفات عند فتحها¦Les fichiers seront convertis à l’ouverture¦Los archivos se convertirán al abrirlos¦Dateien werden beim Öffnen umgewandelt¦Dosyalar açtığında dönüştürülecek
+Open the converted-PDF folder¦فتح مجلد ملفات PDF المحولة¦Ouvrir le dossier des PDF convertis¦Abrir la carpeta de PDF convertidos¦Ordner mit umgewandelten PDFs öffnen¦Dönüştürülen PDF klasörünü aç
+Delete converted PDFs…¦حذف ملفات PDF المحولة…¦Supprimer les PDF convertis…¦Eliminar los PDF convertidos…¦Umgewandelte PDFs löschen…¦Dönüştürülen PDF’leri sil…
+Keyboard shortcuts¦اختصارات لوحة المفاتيح¦Raccourcis clavier¦Atajos de teclado¦Tastenkürzel¦Klavye kısayolları
+About StudyShelf¦حول StudyShelf¦À propos de StudyShelf¦Acerca de StudyShelf¦Über StudyShelf¦StudyShelf hakkında
+A light PDF reader for school: subjects as tabs, Word and PowerPoint turned into PDFs automatically.¦قارئ PDF خفيف للدراسة: كل مادة في تبويب، وملفات Word و PowerPoint تتحول إلى PDF تلقائيا.¦Un lecteur PDF léger pour l’école : une matière par onglet, Word et PowerPoint convertis en PDF automatiquement.¦Un lector de PDF ligero para estudiar: asignaturas en pestañas, y Word y PowerPoint convertidos en PDF automáticamente.¦Ein schlanker PDF-Reader für die Schule: Fächer als Tabs, Word und PowerPoint werden automatisch zu PDFs.¦Okul için hafif bir PDF okuyucu: dersler sekmelerde, Word ve PowerPoint otomatik olarak PDF olur.
+PDF engine: PDFium (Google, BSD licence).¦محرك PDF: PDFium (Google، رخصة BSD).¦Moteur PDF : PDFium (Google, licence BSD).¦Motor PDF: PDFium (Google, licencia BSD).¦PDF-Engine: PDFium (Google, BSD-Lizenz).¦PDF motoru: PDFium (Google, BSD lisansı).
+Word / PowerPoint conversion: {0}¦تحويل Word و PowerPoint: {0}¦Conversion Word / PowerPoint : {0}¦Conversión de Word / PowerPoint: {0}¦Word- / PowerPoint-Umwandlung: {0}¦Word / PowerPoint dönüştürme: {0}
+none found¦غير موجود¦aucune¦ninguna¦nicht gefunden¦bulunamadı
+the built-in converter¦المحول المدمج¦le convertisseur intégré¦el conversor integrado¦der eingebaute Konverter¦yerleşik dönüştürücü
+Copy selected text¦نسخ النص المحدد¦Copier le texte sélectionné¦Copiar el texto seleccionado¦Ausgewählten Text kopieren¦Seçili metni kopyala
+Print…¦طباعة…¦Imprimer…¦Imprimir…¦Drucken…¦Yazdır…
+Print¦طباعة¦Imprimer¦Imprimir¦Drucken¦Yazdır
+Couldn’t print¦تعذرت الطباعة¦Impression impossible¦No se pudo imprimir¦Drucken nicht möglich¦Yazdırılamadı
+Focus mode¦وضع التركيز¦Mode concentration¦Modo concentración¦Fokusmodus¦Odak modu
+Focus mode · press Esc or F11 to leave¦وضع التركيز · اضغط Esc أو F11 للخروج¦Mode concentration · Échap ou F11 pour quitter¦Modo concentración · pulsa Esc o F11 para salir¦Fokusmodus · mit Esc oder F11 beenden¦Odak modu · çıkmak için Esc veya F11
+Focus mode (Esc to leave)¦وضع التركيز (Esc للخروج)¦Mode concentration (Échap pour quitter)¦Modo concentración (Esc para salir)¦Fokusmodus (Esc zum Beenden)¦Odak modu (çıkmak için Esc)
+searching…¦جار البحث…¦recherche…¦buscando…¦suche…¦aranıyor…
+no matches¦لا نتائج¦aucun résultat¦sin resultados¦keine Treffer¦sonuç yok
+Password needed¦كلمة المرور مطلوبة¦Mot de passe requis¦Se necesita contraseña¦Passwort erforderlich¦Parola gerekli
+“{0}” is protected. Enter its password:¦«{0}» محمي. أدخل كلمة المرور:¦« {0} » est protégé. Saisissez son mot de passe :¦«{0}» está protegido. Escribe la contraseña:¦„{0}“ ist geschützt. Passwort eingeben:¦“{0}” korumalı. Parolasını gir:
+Cancel¦إلغاء¦Annuler¦Cancelar¦Abbrechen¦İptal
+Home: all your folders and recent files¦الرئيسية: كل مجلداتك وملفاتك الأخيرة¦Accueil : tous vos dossiers et fichiers récents¦Inicio: todas tus carpetas y archivos recientes¦Start: alle Ordner und zuletzt verwendete Dateien¦Ana sayfa: tüm klasörlerin ve son dosyaların
+Home: folders and recent files¦الرئيسية: المجلدات والملفات الأخيرة¦Accueil : dossiers et fichiers récents¦Inicio: carpetas y archivos recientes¦Start: Ordner und letzte Dateien¦Ana sayfa: klasörler ve son dosyalar
+Show all subjects¦إظهار كل المواد¦Afficher toutes les matières¦Mostrar todas las asignaturas¦Alle Fächer anzeigen¦Tüm dersleri göster
+Scroll left¦التمرير¦Défiler¦Desplazar¦Scrollen¦Kaydır
+Scroll right¦التمرير¦Défiler¦Desplazar¦Scrollen¦Kaydır
+Your subjects will appear here¦ستظهر موادك هنا¦Vos matières apparaîtront ici¦Tus asignaturas aparecerán aquí¦Deine Fächer erscheinen hier¦Derslerin burada görünecek
+Find text in the document¦البحث عن نص في المستند¦Rechercher du texte¦Buscar texto en el documento¦Text im Dokument suchen¦Belgede metin ara
+Next / previous match¦النتيجة التالية / السابقة¦Résultat suivant / précédent¦Resultado siguiente / anterior¦Nächster / vorheriger Treffer¦Sonraki / önceki sonuç
+Highlight selected text¦تمييز النص المحدد¦Surligner le texte sélectionné¦Resaltar el texto seleccionado¦Ausgewählten Text markieren¦Seçili metni vurgula
+Double / triple click¦نقر مزدوج / ثلاثي¦Double / triple clic¦Doble / triple clic¦Doppel- / Dreifachklick¦Çift / üç tıklama
+Select a word / the whole page¦تحديد كلمة / الصفحة كلها¦Sélectionner un mot / toute la page¦Seleccionar una palabra / toda la página¦Wort / ganze Seite auswählen¦Bir sözcük / tüm sayfayı seç
+Go back after a jump¦الرجوع بعد الانتقال¦Revenir après un saut¦Volver después de un salto¦Nach einem Sprung zurück¦Atlamadan sonra geri dön
+Ctrl + wheel / pinch¦Ctrl + العجلة / القرص بإصبعين¦Ctrl + molette / pincer¦Ctrl + rueda / pellizcar¦Ctrl + Mausrad / Finger spreizen¦Ctrl + tekerlek / iki parmak
+Zoom around the pointer¦تكبير حول المؤشر¦Zoomer autour du pointeur¦Zoom alrededor del puntero¦Um den Mauszeiger zoomen¦İmlecin çevresinde yakınlaştır
+Two fingers ↔ / Shift + wheel¦إصبعان ↔ / Shift + العجلة¦Deux doigts ↔ / Shift + molette¦Dos dedos ↔ / Shift + rueda¦Zwei Finger ↔ / Shift + Mausrad¦İki parmak ↔ / Shift + tekerlek
+Scroll left / right¦التمرير يمينا / يسارا¦Défiler à gauche / à droite¦Desplazar a los lados¦Nach links / rechts scrollen¦Sola / sağa kaydır
+Fit width / fit page / 100%¦ملاءمة العرض / الصفحة / 100%¦Largeur / page entière / 100 %¦Ancho / página / 100 %¦Breite / ganze Seite / 100 %¦Genişlik / sayfa / %100
+Next subject¦المادة التالية¦Matière suivante¦Asignatura siguiente¦Nächstes Fach¦Sonraki ders
+Previous subject¦المادة السابقة¦Matière précédente¦Asignatura anterior¦Vorheriges Fach¦Önceki ders
+Show / hide sidebar¦إظهار / إخفاء الشريط الجانبي¦Afficher / masquer le volet¦Mostrar / ocultar el panel¦Seitenleiste ein- / ausblenden¦Kenar çubuğunu göster / gizle
+Space / Page Down¦مسافة / Page Down¦Espace / Page suivante¦Espacio / Av Pág¦Leertaste / Bild ab¦Boşluk / Page Down
+Next screen¦الشاشة التالية¦Écran suivant¦Pantalla siguiente¦Nächster Bildschirm¦Sonraki ekran
+Studying late?¦تدرس حتى وقت متأخر؟¦Vous révisez tard ?¦¿Estudiando hasta tarde?¦Noch spät am Lernen?¦Geç saatte mi çalışıyorsun?
+Good morning¦صباح الخير¦Bonjour¦Buenos días¦Guten Morgen¦Günaydın
+Good afternoon¦طاب يومك¦Bon après-midi¦Buenas tardes¦Guten Tag¦İyi günler
+Good evening¦مساء الخير¦Bonsoir¦Buenas tardes¦Guten Abend¦İyi akşamlar
+Continue reading¦متابعة القراءة¦Reprendre la lecture¦Seguir leyendo¦Weiterlesen¦Okumaya devam et
+Files you open will show up here, so you can jump back to the page you were on.¦ستظهر هنا الملفات التي تفتحها لتعود إلى الصفحة التي توقفت عندها.¦Les fichiers que vous ouvrez apparaîtront ici, à la page où vous étiez.¦Aquí aparecerán los archivos que abras, para volver a la página donde estabas.¦Geöffnete Dateien erscheinen hier, damit du zur letzten Seite zurückkommst.¦Açtığın dosyalar burada görünür; kaldığın sayfaya dönebilirsin.
+Add another folder¦إضافة مجلد آخر¦Ajouter un autre dossier¦Añadir otra carpeta¦Weiteren Ordner hinzufügen¦Başka klasör ekle
+or drop one onto this window¦أو أفلت مجلدا على هذه النافذة¦ou déposez-en un sur cette fenêtre¦o suelta una en esta ventana¦oder einen in dieses Fenster ziehen¦veya bu pencereye bir klasör bırak
+p. {0} / {1}¦ص {0} / {1}¦p. {0} / {1}¦p. {0} / {1}¦S. {0} / {1}¦s. {0} / {1}
+Add this folder¦إضافة هذا المجلد¦Ajouter ce dossier¦Añadir esta carpeta¦Diesen Ordner hinzufügen¦Bu klasörü ekle
+Add¦إضافة¦Ajouter¦Añadir¦Hinzufügen¦Ekle
+Choose your school folder¦اختر مجلد دراستك¦Choisir votre dossier d’école¦Elegir tu carpeta de estudios¦Schulordner auswählen¦Okul klasörünü seç
+Open a single file¦فتح ملف واحد¦Ouvrir un seul fichier¦Abrir un solo archivo¦Einzelne Datei öffnen¦Tek bir dosya aç
+Start empty: create a subject¦ابدأ من الصفر: أنشئ مادة¦Partir de zéro : créer une matière¦Empezar de cero: crear una asignatura¦Leer starten: Fach erstellen¦Boş başla: ders oluştur
+Set up your study shelf¦جهز رف دراستك¦Préparez votre étagère d’étude¦Prepara tu estante de estudio¦Richte dein Lernregal ein¦Çalışma rafını hazırla
+Pick the folder where you keep your school files. Each folder inside it becomes a subject tab.¦اختر المجلد الذي تحفظ فيه ملفات دراستك. كل مجلد بداخله يصبح مادة في تبويب خاص.¦Choisissez le dossier de vos fichiers d’école. Chaque dossier à l’intérieur devient l’onglet d’une matière.¦Elige la carpeta de tus archivos de estudio. Cada carpeta que contiene será una asignatura.¦Wähle den Ordner mit deinen Schuldateien. Jeder Ordner darin wird zu einem Fach-Tab.¦Okul dosyalarını tuttuğun klasörü seç. İçindeki her klasör bir ders sekmesi olur.
+Drop it!¦أفلته!¦Déposez !¦¡Suéltala!¦Loslassen!¦Bırak!
+Drag your school folder here¦اسحب مجلد دراستك إلى هنا¦Glissez votre dossier d’école ici¦Arrastra aquí tu carpeta de estudios¦Ziehe deinen Schulordner hierher¦Okul klasörünü buraya sürükle
+or¦أو¦ou¦o¦oder¦veya
+LOOKING FOR SCHOOL FOLDERS ON THIS PC…¦جار البحث عن مجلدات الدراسة في هذا الحاسوب…¦RECHERCHE DE DOSSIERS D’ÉCOLE SUR CE PC…¦BUSCANDO CARPETAS DE ESTUDIO EN ESTE PC…¦SCHULORDNER AUF DIESEM PC WERDEN GESUCHT…¦BU BİLGİSAYARDA OKUL KLASÖRLERİ ARANIYOR…
+FOUND ON THIS PC¦عثر عليها في هذا الحاسوب¦TROUVÉS SUR CE PC¦ENCONTRADAS EN ESTE PC¦AUF DIESEM PC GEFUNDEN¦BU BİLGİSAYARDA BULUNANLAR
+SAVE IN¦الحفظ في¦ENREGISTRER DANS¦GUARDAR EN¦SPEICHERN IN¦KAYDEDİLECEK YER
+Choose another folder…¦اختيار مجلد آخر…¦Choisir un autre dossier…¦Elegir otra carpeta…¦Anderen Ordner wählen…¦Başka klasör seç…
+Where should the new subject be saved?¦أين تريد حفظ المادة الجديدة؟¦Où enregistrer la nouvelle matière ?¦¿Dónde se guarda la nueva asignatura?¦Wo soll das neue Fach gespeichert werden?¦Yeni ders nereye kaydedilsin?
+Please type a name.¦اكتب اسما من فضلك.¦Saisissez un nom.¦Escribe un nombre.¦Bitte einen Namen eingeben.¦Lütfen bir ad yaz.
+A name can’t contain:¦لا يمكن أن يحتوي الاسم على:¦Un nom ne peut pas contenir :¦Un nombre no puede contener:¦Ein Name darf Folgendes nicht enthalten:¦Ad şunları içeremez:
+Please choose another name.¦اختر اسما آخر من فضلك.¦Choisissez un autre nom.¦Elige otro nombre.¦Bitte einen anderen Namen wählen.¦Lütfen başka bir ad seç.
+That name is too long.¦هذا الاسم طويل جدا.¦Ce nom est trop long.¦Ese nombre es demasiado largo.¦Dieser Name ist zu lang.¦Bu ad çok uzun.
+A subject is a folder on your PC. Add your PDFs, Word and PowerPoint files to it.¦المادة هي مجلد في حاسوبك. أضف إليها ملفات PDF و Word و PowerPoint.¦Une matière est un dossier sur votre PC. Ajoutez-y vos fichiers PDF, Word et PowerPoint.¦Una asignatura es una carpeta de tu PC. Añade tus archivos PDF, Word y PowerPoint.¦Ein Fach ist ein Ordner auf deinem PC. Füge PDF-, Word- und PowerPoint-Dateien hinzu.¦Ders, bilgisayarındaki bir klasördür. İçine PDF, Word ve PowerPoint dosyalarını ekle.
+e.g. Mathematics¦مثال: الرياضيات¦ex. Mathématiques¦p. ej. Matemáticas¦z. B. Mathematik¦örn. Matematik
+Choose where to save it.¦اختر مكان الحفظ.¦Choisissez où l’enregistrer.¦Elige dónde guardarla.¦Wähle einen Speicherort.¦Nereye kaydedileceğini seç.
+Notes – {0}¦ملاحظات – {0}¦Notes – {0}¦Notas – {0}¦Notizen – {0}¦Notlar – {0}
+Exported from StudyShelf on {0}¦صدرت من StudyShelf في {0}¦Exporté depuis StudyShelf le {0}¦Exportado desde StudyShelf el {0}¦Aus StudyShelf exportiert am {0}¦StudyShelf’ten dışa aktarma tarihi: {0}
+Page {0}¦الصفحة {0}¦Page {0}¦Página {0}¦Seite {0}¦Sayfa {0}
+Couldn’t open the PDF.¦تعذر فتح ملف PDF.¦Impossible d’ouvrir le PDF.¦No se pudo abrir el PDF.¦Das PDF konnte nicht geöffnet werden.¦PDF açılamadı.
+The PDF couldn’t be saved.¦تعذر حفظ ملف PDF.¦Impossible d’enregistrer le PDF.¦No se pudo guardar el PDF.¦Das PDF konnte nicht gespeichert werden.¦PDF kaydedilemedi.
+Highlight · click to add a note¦تمييز · انقر لإضافة ملاحظة¦Surlignage · cliquez pour ajouter une note¦Resaltado · clic para añadir una nota¦Markierung · für Notiz klicken¦Vurgu · not eklemek için tıkla
+Empty note¦ملاحظة فارغة¦Note vide¦Nota vacía¦Leere Notiz¦Boş not
+saved automatically¦تحفظ تلقائيا¦enregistrée automatiquement¦se guarda sola¦automatisch gespeichert¦otomatik kaydedilir
+Esc to close¦Esc للإغلاق¦Échap pour fermer¦Esc para cerrar¦Esc zum Schließen¦kapatmak için Esc
+Highlight¦تمييز¦Surligner¦Resaltar¦Markieren¦Vurgula
+Highlight and add a note¦تمييز وإضافة ملاحظة¦Surligner et ajouter une note¦Resaltar y añadir una nota¦Markieren und Notiz hinzufügen¦Vurgula ve not ekle
+Copy¦نسخ¦Copier¦Copiar¦Kopieren¦Kopyala
+Jumped to page {0} · Alt+← to go back¦انتقلت إلى الصفحة {0} · للرجوع Alt+←¦Page {0} · Alt+← pour revenir¦Página {0} · Alt+← para volver¦Zu Seite {0} gesprungen · zurück mit Alt+←¦Sayfa {0} · geri dönmek için Alt+←
+This page has no selectable text (it may be a scanned image).¦لا يوجد في هذه الصفحة نص يمكن تحديده (قد تكون صورة ممسوحة).¦Cette page n’a pas de texte sélectionnable (c’est peut-être une image scannée).¦Esta página no tiene texto seleccionable (puede ser una imagen escaneada).¦Diese Seite hat keinen auswählbaren Text (vielleicht ein Scan).¦Bu sayfada seçilebilir metin yok (taranmış bir görüntü olabilir).
+Copied “{0}”¦نسخ «{0}»¦« {0} » copié¦«{0}» copiado¦„{0}“ kopiert¦“{0}” kopyalandı
+Text copied¦نسخ النص¦Texte copié¦Texto copiado¦Text kopiert¦Metin kopyalandı
+Find “{0}” in this document¦البحث عن «{0}» في هذا المستند¦Rechercher « {0} » dans ce document¦Buscar «{0}» en este documento¦„{0}“ in diesem Dokument suchen¦Bu belgede “{0}” ara
+Search the web for it¦البحث عنه في الويب¦Rechercher sur le Web¦Buscarlo en la web¦Im Web danach suchen¦Web’de ara
+Select all text on this page¦تحديد كل النص في هذه الصفحة¦Sélectionner tout le texte de la page¦Seleccionar todo el texto de la página¦Gesamten Text der Seite auswählen¦Sayfadaki tüm metni seç
+Pick a file from the list¦اختر ملفا من القائمة¦Choisissez un fichier dans la liste¦Elige un archivo de la lista¦Wähle eine Datei aus der Liste¦Listeden bir dosya seç
+Converting “{0}”…¦جار تحويل «{0}»…¦Conversion de « {0} »…¦Convirtiendo «{0}»…¦„{0}“ wird umgewandelt…¦“{0}” dönüştürülüyor…
+Converting…¦جار التحويل…¦Conversion…¦Convirtiendo…¦Wird umgewandelt…¦Dönüştürülüyor…
+File not found.¦لم يعثر على الملف.¦Fichier introuvable.¦No se encontró el archivo.¦Datei nicht gefunden.¦Dosya bulunamadı.
+The built-in converter couldn’t convert this file: {0}\nIt may be damaged, or saved in a very old format.¦لم يتمكن المحول المدمج من تحويل هذا الملف: {0}\nقد يكون تالفا أو محفوظا بصيغة قديمة جدا.¦Le convertisseur intégré n’a pas pu convertir ce fichier : {0}\nIl est peut-être endommagé ou dans un format très ancien.¦El conversor integrado no pudo convertir este archivo: {0}\nPuede estar dañado o en un formato muy antiguo.¦Der eingebaute Konverter konnte diese Datei nicht umwandeln: {0}\nSie ist vielleicht beschädigt oder in einem sehr alten Format.¦Yerleşik dönüştürücü bu dosyayı dönüştüremedi: {0}\nDosya bozuk veya çok eski biçimde olabilir.
+No converter found.\nInstall Microsoft Office or the free LibreOffice (libreoffice.org), then open the file again.¦لم يعثر على محول.\nثبت Microsoft Office أو LibreOffice المجاني (libreoffice.org) ثم افتح الملف مجددا.¦Aucun convertisseur trouvé.\nInstallez Microsoft Office ou LibreOffice, gratuit (libreoffice.org), puis rouvrez le fichier.¦No se encontró ningún conversor.\nInstala Microsoft Office o LibreOffice, que es gratis (libreoffice.org), y abre el archivo de nuevo.¦Kein Konverter gefunden.\nInstalliere Microsoft Office oder das kostenlose LibreOffice (libreoffice.org) und öffne die Datei erneut.¦Dönüştürücü bulunamadı.\nMicrosoft Office’i veya ücretsiz LibreOffice’i (libreoffice.org) kur, sonra dosyayı yeniden aç.
+{0} stopped responding while converting.\nOpen this file once in {0} (close any sign-in, activation or repair message there), then try again.¦توقف {0} عن الاستجابة أثناء التحويل.\nافتح هذا الملف مرة في {0} وأغلق أي رسالة تظهر فيه، ثم حاول مجددا.¦{0} a cessé de répondre pendant la conversion.\nOuvrez ce fichier une fois dans {0}, fermez tout message affiché, puis réessayez.¦{0} dejó de responder durante la conversión.\nAbre este archivo una vez en {0}, cierra cualquier mensaje y vuelve a intentarlo.¦{0} reagiert beim Umwandeln nicht mehr.\nÖffne die Datei einmal in {0}, schließe alle Meldungen dort und versuche es erneut.¦{0} dönüştürme sırasında yanıt vermedi.\nBu dosyayı bir kez {0} ile aç, çıkan iletileri kapat ve yeniden dene.
+This file is password protected, so it can’t be converted.¦هذا الملف محمي بكلمة مرور، لذلك لا يمكن تحويله.¦Ce fichier est protégé par un mot de passe et ne peut pas être converti.¦Este archivo está protegido con contraseña y no se puede convertir.¦Diese Datei ist passwortgeschützt und kann nicht umgewandelt werden.¦Bu dosya parola korumalı olduğu için dönüştürülemez.
+{0} couldn’t convert this file: {1}¦لم يتمكن {0} من تحويل هذا الملف: {1}¦{0} n’a pas pu convertir ce fichier : {1}¦{0} no pudo convertir este archivo: {1}¦{0} konnte diese Datei nicht umwandeln: {1}¦{0} bu dosyayı dönüştüremedi: {1}
+The converter produced no PDF.¦لم ينتج المحول أي ملف PDF.¦Le convertisseur n’a produit aucun PDF.¦El conversor no generó ningún PDF.¦Der Konverter hat kein PDF erzeugt.¦Dönüştürücü PDF oluşturmadı.
+The conversion took too long.¦استغرق التحويل وقتا طويلا.¦La conversion a pris trop de temps.¦La conversión tardó demasiado.¦Die Umwandlung hat zu lange gedauert.¦Dönüştürme çok uzun sürdü.
+LibreOffice could not convert this file.¦لم يتمكن LibreOffice من تحويل هذا الملف.¦LibreOffice n’a pas pu convertir ce fichier.¦LibreOffice no pudo convertir este archivo.¦LibreOffice konnte diese Datei nicht umwandeln.¦LibreOffice bu dosyayı dönüştüremedi.
+something went wrong¦حدث خطأ ما¦un problème est survenu¦algo salió mal¦etwas ist schiefgelaufen¦bir sorun oluştu
+(Press Ctrl+C to copy this message.)¦(اضغط Ctrl+C لنسخ هذه الرسالة.)¦(Ctrl+C pour copier ce message.)¦(Pulsa Ctrl+C para copiar este mensaje.)¦(Ctrl+C kopiert diese Meldung.)¦(Bu iletiyi kopyalamak için Ctrl+C.)
+Add to StudyShelf¦إضافة إلى StudyShelf¦Ajouter à StudyShelf¦Añadir a StudyShelf¦Zu StudyShelf hinzufügen¦StudyShelf’e ekle

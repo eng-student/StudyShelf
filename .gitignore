@@ -1,0 +1,6 @@
+*.exe
+*.dll
+*.zip
+bin/
+obj/
+installer/converter/
