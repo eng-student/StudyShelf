@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.eng_student.StudyShelf</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>StudyShelf</name>
+  <summary>Read your school files, one tab per subject</summary>
+  <developer id="io.github.eng_student"><name>eng-student</name></developer>
+  <description>
+    <p>StudyShelf keeps your school files in one window. Each folder becomes a subject tab. It opens PDF, Word and PowerPoint files, and you can highlight text and add notes without changing the original file.</p>
+    <p>It works offline, with no account and no tracking.</p>
+  </description>
+  <launchable type="desktop-id">io.github.eng_student.StudyShelf.desktop</launchable>
+  <url type="homepage">https://eng-student.github.io/StudyShelf/</url>
+  <url type="bugtracker">https://github.com/eng-student/StudyShelf/issues</url>
+  <url type="vcs-browser">https://github.com/eng-student/StudyShelf</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="3.4" date="2027-01-01"/><release version="3.3" date="2026-12-23"/></releases>
+</component>

@@ -1,5 +1,9 @@
 *.exe
 *.dll
+*.so
+*.rpm
+*.deb
+*.zst
 *.zip
 bin/
 obj/

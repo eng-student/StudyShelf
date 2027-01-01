@@ -357,6 +357,12 @@ namespace StudyShelf
 
         public static string FindSoffice()
         {
+            if (!Os.Win)
+            {
+                string f = Os.Which("soffice") ?? Os.Which("libreoffice");
+                if (f != null) return f;
+                try { return Directory.GetDirectories("/opt", "libreoffice*").Select(o => Path.Combine(o, "program", "soffice")).LastOrDefault(File.Exists); } catch { return null; }
+            }
             var bases = new[]
             {
                 Environment.GetEnvironmentVariable("ProgramW6432"),
@@ -387,6 +393,17 @@ namespace StudyShelf
         /// <summary>Stops a stuck soffice.bin that belongs to this converter (never touches other programs).</summary>
         static void KillEngine(string soffice)
         {
+            if (!Os.Win)
+            {   // only the copy that uses StudyShelf's private profile, never the user's own LibreOffice
+                string mark = Os.FileUri(Path.Combine(Path.GetDirectoryName(CacheDir), "lo-profile"));
+                foreach (var d in Directory.GetDirectories("/proc"))
+                {
+                    int pid;
+                    if (!int.TryParse(Path.GetFileName(d), out pid) || pid == Process.GetCurrentProcess().Id) continue;
+                    try { if (File.ReadAllText(d + "/cmdline").Contains(mark)) Process.GetProcessById(pid).Kill(); } catch { }
+                }
+                return;
+            }
             string dir = Path.GetDirectoryName(soffice);
             foreach (var pr in Process.GetProcessesByName("soffice.bin").Concat(Process.GetProcessesByName("soffice")))
             {
@@ -401,14 +418,23 @@ namespace StudyShelf
 
         static void LibreConvert(string soffice, string src, string dst)
         {
+            // without a UTF-8 locale LibreOffice for Linux can't open names with accents or Arabic letters: give it a plain name
+            string plain = !Os.Win && src.Any(ch => ch > 126) ? PlainCopy(src) : null;
+            try { LibreRun(soffice, plain ?? src, dst); }
+            finally { if (plain != null) TryDelete(plain); }
+        }
+
+        static void LibreRun(string soffice, string src, string dst)
+        {
             string outDir = Path.Combine(Path.GetTempPath(), "StudyShelf_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(outDir);
             // a private profile lets this work even while LibreOffice is open
             string profile = Path.Combine(Path.GetDirectoryName(CacheDir), "lo-profile");
             Directory.CreateDirectory(profile);
-            string profileUrl = new Uri(profile).AbsoluteUri; // file:///C:/Users/My%20Name/...
-            var psi = new ProcessStartInfo(soffice,
-                "-env:UserInstallation=\"" + profileUrl + "\" --headless --norestore --nologo --nodefault --nolockcheck --convert-to pdf --outdir \"" + outDir + "\" \"" + src + "\"")
+            string profileUrl = Os.FileUri(profile); // file:///C:/Users/My%20Name/...
+            var psi = new ProcessStartInfo(soffice, !Os.Win
+                ? Os.Args("-env:UserInstallation=" + profileUrl, "--headless", "--norestore", "--nologo", "--nodefault", "--nolockcheck", "--convert-to", "pdf", "--outdir", outDir, src)
+                : "-env:UserInstallation=\"" + profileUrl + "\" --headless --norestore --nologo --nodefault --nolockcheck --convert-to pdf --outdir \"" + outDir + "\" \"" + src + "\"")
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,

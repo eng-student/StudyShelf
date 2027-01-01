@@ -10,9 +10,9 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyProduct("StudyShelf")]
 [assembly: System.Reflection.AssemblyCompany("StudyShelf")]
 [assembly: System.Reflection.AssemblyDescription("Light PDF reader that organises school files into subject tabs")]
-[assembly: System.Reflection.AssemblyVersion("3.2.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.2.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("3.2.1")]
+[assembly: System.Reflection.AssemblyVersion("3.4.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.4.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("3.4")]
 
 namespace StudyShelf
 {
@@ -37,8 +37,10 @@ namespace StudyShelf
             }
 
             // Only one window: a second launch (e.g. double-clicking a PDF) hands its files to the running app.
-            bool first;
-            var mutex = new Mutex(true, "StudyShelf-single-" + Environment.UserName, out first);
+            bool first = true;
+            Mutex mutex = null;
+            if (win) mutex = new Mutex(true, "StudyShelf-single-" + Environment.UserName, out first);
+            else if (!Os.TakeLock(args.Select(a => { try { return Path.GetFullPath(a); } catch { return a; } }).ToArray())) return;
             if (!first)
             {
                 try
@@ -76,15 +78,23 @@ namespace StudyShelf
             try { Pdfium.Init(); }
             catch (Exception ex)
             {
-                MessageBox.Show("Couldn't load the PDF engine (pdfium.dll):\n" + ex.Message + "\n\nStudyShelf needs 64-bit Windows.", "StudyShelf", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Couldn't load the PDF engine (pdfium):\n" + ex.Message + (win ? "\n\nStudyShelf needs 64-bit Windows." : ""), "StudyShelf", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             Application.Run(new MainForm(args));
             if (Reopen)
             {
-                mutex.Close(); // let the new copy be the "first" one
-                try { System.Diagnostics.Process.Start(Application.ExecutablePath); } catch { }
+                // let the new copy be the "first" one
+                if (win) mutex.Close(); else Os.ReleaseLock();
+                try
+                {
+                    if (win) System.Diagnostics.Process.Start(Application.ExecutablePath);
+                    else System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Os.Which("mono") ?? "mono", Os.Args(Application.ExecutablePath)) { UseShellExecute = false });
+                }
+                catch { }
             }
+            Os.ReleaseLock();
+            if (!win) Os.Quit(0); // everything is saved; Mono would wait several seconds for a thread that listens to X11
             GC.KeepAlive(mutex);
         }
     }

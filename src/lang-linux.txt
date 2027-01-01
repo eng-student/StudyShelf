@@ -1,0 +1,17 @@
+# Words that differ on Linux. Key ¦ English ¦ Arabic ¦ French ¦ Spanish ¦ German ¦ Turkish (empty = same as in lang.txt)
+Match Windows¦Match system¦مثل النظام¦Comme le système¦Igual que el sistema¦Wie das System¦Sistem ile aynı
+Show in File Explorer¦Show in file manager¦إظهار في مدير الملفات¦Afficher dans le gestionnaire de fichiers¦Mostrar en el gestor de archivos¦In der Dateiverwaltung anzeigen¦Dosya yöneticisinde göster
+Open in File Explorer¦Open in file manager¦فتح في مدير الملفات¦Ouvrir dans le gestionnaire de fichiers¦Abrir en el gestor de archivos¦In der Dateiverwaltung öffnen¦Dosya yöneticisinde aç
+Open folder in File Explorer¦Open folder in file manager¦فتح المجلد في مدير الملفات¦Ouvrir le dossier dans le gestionnaire de fichiers¦Abrir la carpeta en el gestor de archivos¦Ordner in der Dateiverwaltung öffnen¦Klasörü dosya yöneticisinde aç
+Move subject folder to the Recycle Bin…¦Move subject folder to the Trash…¦¦¦¦¦Ders klasörünü Çöp’e taşı…
+Move to the Recycle Bin…¦Move to the Trash…¦¦¦¦¦Çöp’e taşı…
+Move to Recycle Bin¦Move to Trash¦¦¦¦¦Çöp’e taşı
+Move the folder “{0}” and everything in it to the Recycle Bin?¦Move the folder “{0}” and everything in it to the Trash?¦¦¦¦¦“{0}” klasörü ve içindeki her şey Çöp’e taşınsın mı?
+Move “{0}” to the Recycle Bin?¦Move “{0}” to the Trash?¦¦¦¦¦“{0}” Çöp’e taşınsın mı?
+You can restore it from the Recycle Bin later.¦You can restore it from the Trash later.¦¦¦¦¦Daha sonra Çöp’ten geri yükleyebilirsiniz.
+Couldn’t move it to the Recycle Bin¦Couldn’t move it to the Trash¦¦¦¦¦Çöp’e taşınamadı
+Moved “{0}” to the Recycle Bin¦Moved “{0}” to the Trash¦¦¦¦¦“{0}” Çöp’e taşındı
+No converter found.\nInstall Microsoft Office or the free LibreOffice (libreoffice.org), then open the file again.¦LibreOffice is needed to open this file.\nInstall it from your software app, then open the file again.¦يلزم LibreOffice لفتح هذا الملف.\nثبته من تطبيق البرامج، ثم افتح الملف مرة أخرى.¦LibreOffice est nécessaire pour ouvrir ce fichier.\nInstallez-le depuis votre logithèque, puis rouvrez le fichier.¦Se necesita LibreOffice para abrir este archivo.\nInstálalo desde tu tienda de software y vuelve a abrir el archivo.¦Zum Öffnen dieser Datei wird LibreOffice benötigt.\nInstalliere es über deine Software-App und öffne die Datei erneut.¦Bu dosyayı açmak için LibreOffice gerekir.\nYazılım uygulamanızdan kurun, sonra dosyayı yeniden açın.
+OK¦OK¦موافق¦OK¦Aceptar¦OK¦Tamam
+Yes¦Yes¦نعم¦Oui¦Sí¦Ja¦Evet
+No¦No¦لا¦Non¦No¦Nein¦Hayır

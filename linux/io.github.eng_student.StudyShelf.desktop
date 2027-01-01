@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=StudyShelf
+GenericName=School file reader
+GenericName[ar]=قارئ الملفات الدراسية
+GenericName[fr]=Lecteur de cours
+GenericName[es]=Lector de apuntes
+GenericName[de]=Leser für Schulunterlagen
+GenericName[tr]=Ders dosyası okuyucu
+Comment=Read your school files, one tab per subject
+Comment[ar]=اقرأ ملفات دراستك، تبويب لكل مادة
+Comment[fr]=Lisez vos cours, un onglet par matière
+Comment[es]=Lee tus archivos de clase, una pestaña por asignatura
+Comment[de]=Schulunterlagen lesen, ein Tab pro Fach
+Comment[tr]=Ders dosyalarınızı okuyun, her ders için bir sekme
+Exec=studyshelf %F
+Icon=io.github.eng_student.StudyShelf
+Terminal=false
+Categories=Office;Viewer;
+Keywords=PDF;school;study;notes;Word;PowerPoint;
+MimeType=application/pdf;application/msword;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-powerpoint;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.presentation;
+StartupWMClass=StudyShelf

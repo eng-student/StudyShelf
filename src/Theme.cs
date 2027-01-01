@@ -13,7 +13,7 @@ namespace StudyShelf
     enum Ico
     {
         Sidebar, Plus, Minus, Search, FitWidth, FitPage, Moon, External, Save, ChevronUp, ChevronDown,
-        ChevronRight, ChevronLeft, Folder, FolderPlus, Gear, Close, Refresh, File, Drop, More, Print, Focus, List, Back, Home, Clock, FilePlus, Edit, Trash, Note, Copy
+        ChevronRight, ChevronLeft, Folder, FolderPlus, Gear, Close, Refresh, File, Drop, More, Print, Focus, List, Back, Home, Clock, FilePlus, Edit, Trash, Note, Copy, Globe
     }
 
     /// <summary>Fluent-style colours, fonts and vector icons. Follows the Windows light/dark setting.</summary>
@@ -57,6 +57,7 @@ namespace StudyShelf
 
         public static bool SystemIsDark()
         {
+            if (!Os.Win) return Os.LinuxIsDark();
             try
             {
                 using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
@@ -73,10 +74,27 @@ namespace StudyShelf
             Mode = mode ?? "system";
             bool dark = Mode == "dark" || (Mode == "system" && SystemIsDark());
             Current = dark ? DarkTheme : Light;
+            if (!Os.Win) Os.SystemColors(Current, dark);
             if (Changed != null) Changed();
         }
 
         // ---------- fonts ----------
+        static readonly Dictionary<string, Font> arabic = new Dictionary<string, Font>();
+
+        /// <summary>Linux: a plain Arabic font for Arabic names, because the automatic choice can be a calligraphic one.</summary>
+        public static Font ArabicFont(string text, Font f)
+        {
+            if (text == null || !text.Any(ch => ch >= 0x0600 && ch <= 0x06FF)) return f;
+            string key = f.SizeInPoints + "/" + (int)f.Style;
+            Font a;
+            if (!arabic.TryGetValue(key, out a))
+            {
+                try { a = new Font("Noto Sans Arabic", f.SizeInPoints, f.Style); if (a.Name != "Noto Sans Arabic") a = null; } catch { a = null; }
+                arabic[key] = a;
+            }
+            return a ?? f;
+        }
+
         static string family;
         public static string Family
         {
@@ -89,7 +107,7 @@ namespace StudyShelf
                         using (var fc = new InstalledFontCollection())
                         {
                             var names = fc.Families.Select(f => f.Name).ToList();
-                            family = (L.Rtl ? new[] { "Segoe UI", "Noto Sans Arabic", "Inter" } : new[] { "Segoe UI Variable Text", "Segoe UI", "Inter" }).FirstOrDefault(n => names.Contains(n)) ?? SystemFonts.MessageBoxFont.FontFamily.Name;
+                            family = (L.Rtl ? new[] { "Segoe UI", "Noto Sans Arabic", "Inter" } : new[] { "Segoe UI Variable Text", "Segoe UI", "Inter", "Adwaita Sans", "Noto Sans" }).FirstOrDefault(n => names.Contains(n)) ?? SystemFonts.MessageBoxFont.FontFamily.Name;
                         }
                     }
                     catch { family = SystemFonts.MessageBoxFont.FontFamily.Name; }
@@ -228,6 +246,11 @@ namespace StudyShelf
                         using (var rr = Round(new RectangleF(8, 8, 12, 12), 2)) g.DrawPath(p, rr);
                         g.DrawLines(p, new[] { new PointF(5, 16), new PointF(4, 16), new PointF(4, 4), new PointF(16, 4), new PointF(16, 5) });
                         break;
+                    case Ico.Globe:
+                        g.DrawEllipse(p, 3.5f, 3.5f, 17, 17);
+                        g.DrawEllipse(p, 8, 3.5f, 8, 17);
+                        g.DrawLine(p, 3.5f, 12, 20.5f, 12);
+                        break;
                     case Ico.Edit:
                         g.DrawLines(p, new[] { new PointF(4, 20), new PointF(4.5f, 16), new PointF(15.5f, 5), new PointF(19, 8.5f), new PointF(8, 19.5f), new PointF(4, 20) });
                         g.DrawLine(p, 13, 7.5f, 16.5f, 11);
@@ -359,6 +382,11 @@ namespace StudyShelf
         {
             e.TextColor = e.Item.Enabled ? Theme.Current.Text : Theme.Current.TextDim;
             base.OnRenderItemText(e);
+        }
+
+        protected override void OnRenderImageMargin(ToolStripRenderEventArgs e)
+        {
+            if (Os.Win) base.OnRenderImageMargin(e); // Mono paints a beige strip here
         }
 
         protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)

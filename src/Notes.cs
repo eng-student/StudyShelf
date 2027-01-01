@@ -170,6 +170,7 @@ namespace StudyShelf
 
         public static string Export(string pdfPath, List<Note> notes, string dst)
         {
+            if (Os.SamePath(pdfPath, dst)) return L.T("That is the original file. Choose another name, so the original stays as it is.");
             int err;
             var doc = PdfDocument.Open(pdfPath, null, out err);
             if (doc == null) return L.T("Couldn\u2019t open the PDF.");
@@ -252,8 +253,7 @@ namespace StudyShelf
                     }
                 }
                 doc.Dispose(); doc = null;
-                if (File.Exists(dst)) File.Delete(dst);
-                File.Move(tmp, dst);
+                Os.PutFile(tmp, dst);
                 return null;
             }
             catch (Exception ex) { return ex.Message; }
@@ -450,13 +450,13 @@ namespace StudyShelf
     class SelectionBar : Painted
     {
         public event Action<int> Highlight;
-        public event Action NoteClicked, CopyClicked;
+        public event Action NoteClicked, CopyClicked, TranslateClicked;
         int hover = -1;
-        const int N = 5;
+        const int N = 5, Buttons = 3; // colours, then: note, copy, translate
 
         public SelectionBar()
         {
-            Size = new Size(Ui.Px(12 + N * 28 + 10 + 2 * 32 + 8), Ui.Px(40));
+            Size = new Size(Ui.Px(12 + N * 28 + 10 + Buttons * 32 + 8), Ui.Px(40));
             Visible = false;
             Cursor = Cursors.Hand;
             using (var p = Theme.Round(new RectangleF(0, 0, Width, Height), Ui.Px(20))) Region = new Region(p);
@@ -468,7 +468,7 @@ namespace StudyShelf
             return new Rectangle(Ui.Px(10) + N * Ui.Px(28) + Ui.Px(10) + (i - N) * Ui.Px(32), Ui.Px(4), Ui.Px(32), Ui.Px(32));
         }
 
-        int At(Point p) { for (int i = 0; i < N + 2; i++) if (Slot(i).Contains(p)) return i; return -1; }
+        int At(Point p) { for (int i = 0; i < N + Buttons; i++) if (Slot(i).Contains(p)) return i; return -1; }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
@@ -477,7 +477,7 @@ namespace StudyShelf
             if (h != hover)
             {
                 hover = h; Invalidate();
-                Ui.SetTip(this, h < 0 ? null : h < N ? L.T("Highlight") + ": " + L.T(Note.ColorNames[h]) : h == N ? L.T("Highlight and add a note") : L.T("Copy") + " (Ctrl+C)");
+                Ui.SetTip(this, h < 0 ? null : h < N ? L.T("Highlight") + ": " + L.T(Note.ColorNames[h]) : h == N ? L.T("Highlight and add a note") : h == N + 1 ? L.T("Copy") + " (Ctrl+C)" : L.T("Translate online") + " (Ctrl+T)");
             }
         }
         protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hover = -1; Invalidate(); }
@@ -488,7 +488,8 @@ namespace StudyShelf
             if (i < 0) return;
             if (i < N) { if (Highlight != null) Highlight(i); }
             else if (i == N) { if (NoteClicked != null) NoteClicked(); }
-            else if (CopyClicked != null) CopyClicked();
+            else if (i == N + 1) { if (CopyClicked != null) CopyClicked(); }
+            else if (TranslateClicked != null) TranslateClicked();
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -505,11 +506,11 @@ namespace StudyShelf
                 using (var b = new SolidBrush(Note.Colors[i])) g.FillEllipse(b, s.X + s.Width / 2f - r, s.Y + s.Height / 2f - r, 2 * r, 2 * r);
             }
             using (var p = new Pen(Color.FromArgb(90, 255, 255, 255))) g.DrawLine(p, Slot(N).X - Ui.Px(5), Ui.Px(10), Slot(N).X - Ui.Px(5), Height - Ui.Px(10));
-            for (int i = N; i < N + 2; i++)
+            for (int i = N; i < N + Buttons; i++)
             {
                 var s = Slot(i);
                 if (hover == i) Theme.FillRound(g, Color.FromArgb(50, 255, 255, 255), s, Ui.Px(8));
-                Theme.Icon(g, i == N ? Ico.Note : Ico.Copy, new RectangleF(s.X + Ui.Px(7), s.Y + Ui.Px(7), Ui.Px(18), Ui.Px(18)), Color.White);
+                Theme.Icon(g, i == N ? Ico.Note : i == N + 1 ? Ico.Copy : Ico.Globe, new RectangleF(s.X + Ui.Px(7), s.Y + Ui.Px(7), Ui.Px(18), Ui.Px(18)), Color.White);
             }
         }
     }

@@ -27,7 +27,7 @@ namespace StudyShelf
         public int Count;
     }
 
-    class MainForm : Form
+    class MainForm : Form, IMessageFilter
     {
         static readonly string[] Supported = { ".pdf", ".doc", ".docx", ".docm", ".dot", ".dotx", ".rtf", ".odt",
             ".ppt", ".pptx", ".pptm", ".pps", ".ppsx", ".pot", ".potx", ".odp", ".xls", ".xlsx", ".xlsm", ".ods" };
@@ -84,7 +84,12 @@ namespace StudyShelf
             using (var g = CreateGraphics()) Ui.S = g.DpiX / 96f;
             Font = Theme.Font(9.5f);
             Text = "StudyShelf";
-            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+            try
+            {
+                if (Os.Win) Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                else using (var ico = GetType().Assembly.GetManifestResourceStream("app.ico")) Icon = new Icon(ico, 48, 48);
+            }
+            catch { }
             AllowDrop = true;
             KeyPreview = true;
 
@@ -185,6 +190,7 @@ namespace StudyShelf
             selBar.Highlight += c => DoHighlight(c, false);
             selBar.NoteClicked += () => DoHighlight(0, true);
             selBar.CopyClicked += () => { if (V != null) V.CopySelection(); selBar.Visible = false; };
+            selBar.TranslateClicked += () => Translate(null);
             viewHost.Controls.Add(editor);
             viewHost.Controls.Add(selBar);
             noteSave.Tick += (o, e) => FlushNotes();
@@ -217,7 +223,7 @@ namespace StudyShelf
             {
                 var m = Menus.New();
                 m.Items.Add(Menus.Item(L.T("Open"), () => OpenExternal(r.Path)));
-                m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => { try { Process.Start("explorer.exe", "/select,\"" + r.Path + "\""); } catch { } }));
+                m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => Os.Reveal(r.Path)));
                 m.Items.Add(Menus.Item(L.T("Remove from Continue reading"), () => { S["seen." + r.Path] = null; S.Save(); BuildHome(); }));
                 Menus.Style(m); m.Show(home, p);
             };
@@ -253,13 +259,14 @@ namespace StudyShelf
             if (!Screen.AllScreens.Any(sc => sc.WorkingArea.IntersectsWith(b))) b = new Rectangle(wa.X + 40, wa.Y + 40, wa.Width * 8 / 10, wa.Height * 8 / 10);
             Bounds = b;
             if (S.GetBool("win.max", false)) WindowState = FormWindowState.Maximized;
-            MinimumSize = new Size(Ui.Px(760), Ui.Px(480));
+            MinimumSize = new Size(Ui.Px(760), Ui.Px(480)); Application.AddMessageFilter(this);
 
             SetSidebar(sidebarOn);
             ApplyTheme();
             RefreshLibrary();
             foreach (var a in args) OpenExternal(a);
-            HandleCreated += (o, e) => { Theme.TitleBar(this); StartPipeServer(); };
+            HandleCreated += (o, e) => { Theme.TitleBar(this); if (Os.Win) StartPipeServer(); };
+            if (!Os.Win) Load += (o, e) => StartPipeServer(); // on Mono the handle already exists here
         }
 
         // ======================= building =======================
@@ -348,6 +355,7 @@ namespace StudyShelf
         void RoundCard()
         {
             if (focusMode) { card.Region = null; return; }
+            if (card.Width < Ui.Px(40) || card.Height < Ui.Px(40)) return; // minimized
             using (var p = Theme.Round(new RectangleF(0, 0, card.Width, card.Height), Ui.Px(10))) card.Region = new Region(p);
         }
 
@@ -545,7 +553,7 @@ namespace StudyShelf
             sidePlus.Visible = cur != null && !cur.IsOpened;
             files.DropHint = cur == null ? "" : cur.IsOpened ? L.T("Drop to open") : L.F("Drop to add to \u201C{0}\u201D", cur.Title);
             if (cur == null) { sideHead.Set("", "", Color.Gray); return; }
-            string where = cur.IsOpened ? L.T("Files you opened directly") : L.Rtl ? "\u202A" + cur.Folder + "\u202C" : cur.Folder;
+            string where = cur.IsOpened ? L.T("Files you opened directly") : L.Rtl ? "\u202A" + Os.Short(cur.Folder) + "\u202C" : Os.Short(cur.Folder);
             sideHead.Set(cur.Title, L.N("file", cur.Count) + "  \u00B7  " + where, ColorOf(cur));
         }
 
@@ -702,25 +710,21 @@ namespace StudyShelf
         void ExportPdfWithNotes(Subject s)
         {
             FlushNotes();
-            using (var dlg = new SaveFileDialog { Filter = "PDF|*.pdf", FileName = Path.GetFileNameWithoutExtension(s.OpenFile) + " (" + L.T("with notes") + ").pdf", InitialDirectory = Path.GetDirectoryName(s.OpenFile) })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                Cursor = Cursors.WaitCursor;
-                string err = NoteExport.Export(s.View.Doc.Path, s.Notes, dlg.FileName);
-                Cursor = Cursors.Default;
-                if (err != null) Ui.Msg(this, err, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                else ShowToast(L.F("Saved {0}", Path.GetFileName(dlg.FileName)) + "  \u00B7  " + L.T("notes show in any PDF reader"), 4000);
-            }
+            string to = Os.AskSave(this, L.T("Save a PDF copy\u2026"), "PDF|*.pdf", Path.GetDirectoryName(s.OpenFile), Path.GetFileNameWithoutExtension(s.OpenFile) + " (" + L.T("with notes") + ").pdf");
+            if (to == null) return;
+            Cursor = Cursors.WaitCursor;
+            string err = NoteExport.Export(s.View.Doc.Path, s.Notes, to);
+            Cursor = Cursors.Default;
+            if (err != null) Ui.Msg(this, err, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else ShowToast(L.F("Saved {0}", Path.GetFileName(to)) + "  \u00B7  " + L.T("notes show in any PDF reader"), 4000);
         }
 
         void ExportNotesText(Subject s)
         {
-            using (var dlg = new SaveFileDialog { Filter = L.T("Text file") + "|*.txt", FileName = Path.GetFileNameWithoutExtension(s.OpenFile) + " - " + L.T("Notes") + ".txt", InitialDirectory = Path.GetDirectoryName(s.OpenFile) })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                try { File.WriteAllText(dlg.FileName, NoteStore.AsText(s.OpenFile, s.Notes), new System.Text.UTF8Encoding(true)); ShowToast(L.F("Saved {0}", Path.GetFileName(dlg.FileName)), 2500); }
-                catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
-            }
+            string to = Os.AskSave(this, L.T("Save notes as a text file\u2026"), L.T("Text file") + "|*.txt", Path.GetDirectoryName(s.OpenFile), Path.GetFileNameWithoutExtension(s.OpenFile) + " - " + L.T("Notes") + ".txt");
+            if (to == null) return;
+            try { File.WriteAllText(to, NoteStore.AsText(s.OpenFile, s.Notes), new System.Text.UTF8Encoding(true)); ShowToast(L.F("Saved {0}", Path.GetFileName(to)), 2500); }
+            catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
 
         void SetupWatchers()
@@ -805,6 +809,7 @@ namespace StudyShelf
             }
             s.View.Invalidate();
             UpdateUi();
+            FocusView(); // or the wheel and the arrow keys keep going to the tabs
         }
 
         Rectangle HomeBounds() { return new Rectangle(0, 0, body.ClientSize.Width, body.ClientSize.Height); }
@@ -899,7 +904,7 @@ namespace StudyShelf
                     if (h > w * 2) h = w * 2;
                     return d.Render(p, w, Math.Max(1, h), false);
                 }
-            }, bmp =>
+            }, (bmp, tried) =>
             {
                 try
                 {
@@ -928,6 +933,8 @@ namespace StudyShelf
             v.Notify += m => ShowToast(m, 2500);
             v.MessageClick += (o, e) => { if (s.OpenFile != null && v.Doc == null && Converter.IsOffice(s.OpenFile)) OpenIn(s, s.OpenFile); };
             v.SelectionChanged += (o, e) => ShowSelectionBar(v);
+            v.TranslateTo = S["translate"];
+            v.TranslateRequested += Translate;
             v.Interacted += (o, e) => { if (v == V) CloseFloating(); };
             v.NoteActivated += (n, at) => OpenEditor(s, n, at);
             v.NotePlaceRequested += (page, pt, at) => PlaceNote(s, page, pt, at);
@@ -1007,15 +1014,7 @@ namespace StudyShelf
 
         void OpenFileDialogAndShow()
         {
-            using (var dlg = new OpenFileDialog
-            {
-                Filter = L.T("Documents") + "|*.pdf;*.doc;*.docx;*.rtf;*.odt;*.ppt;*.pptx;*.pps;*.ppsx;*.odp;*.xls;*.xlsx;*.ods|PDF|*.pdf|" + L.T("All files") + "|*.*",
-                Multiselect = true, Title = L.T("Open files")
-            })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                foreach (var f in dlg.FileNames) OpenExternal(f);
-            }
+            foreach (var f in Os.AskOpen(this, L.T("Open files"), L.T("Documents") + "|*.pdf;*.doc;*.docx;*.rtf;*.odt;*.ppt;*.pptx;*.pps;*.ppsx;*.odp;*.xls;*.xlsx;*.ods|PDF|*.pdf|" + L.T("All files") + "|*.*")) OpenExternal(f);
         }
 
         void RememberPage(Subject s)
@@ -1128,12 +1127,10 @@ namespace StudyShelf
         void SavePdfAs()
         {
             if (V == null || V.Doc == null) return;
-            using (var dlg = new SaveFileDialog { Filter = "PDF|*.pdf", FileName = Path.GetFileNameWithoutExtension(V.SourcePath) + ".pdf", InitialDirectory = Path.GetDirectoryName(V.SourcePath) })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                try { File.Copy(V.Doc.Path, dlg.FileName, true); ShowToast(L.F("Saved {0}", Path.GetFileName(dlg.FileName)), 2500); }
-                catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
-            }
+            string to = Os.AskSave(this, L.T("Save a PDF copy\u2026"), "PDF|*.pdf", Path.GetDirectoryName(V.SourcePath), Path.GetFileNameWithoutExtension(V.SourcePath) + ".pdf");
+            if (to == null) return;
+            try { Os.CopyOver(V.Doc.Path, to); ShowToast(L.F("Saved {0}", Path.GetFileName(to)), 2500); }
+            catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
 
         void SavePdfNextTo(string src)
@@ -1142,7 +1139,7 @@ namespace StudyShelf
             Action<string> copy = pdf =>
             {
                 if (File.Exists(target) && Ui.Msg(this, L.F("{0} already exists. Replace it?", Path.GetFileName(target)), "StudyShelf", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-                try { File.Copy(pdf, target, true); ShowToast(L.F("Saved {0}", Path.GetFileName(target)), 2500); }
+                try { Os.CopyOver(pdf, target); ShowToast(L.F("Saved {0}", Path.GetFileName(target)), 2500); }
                 catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Couldn\u2019t save"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
             };
             string cached = Converter.CachedPdfPath(src);
@@ -1161,7 +1158,7 @@ namespace StudyShelf
                 string f = n.Path;
                 m.Items.Add(Menus.Item(L.T("Open"), () => OpenIn(cur, f)));
                 m.Items.Add(Menus.Item(L.T("Open in its own program"), () => Shell(f)));
-                m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => { try { Process.Start("explorer.exe", "/select,\"" + f + "\""); } catch { } }));
+                m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => Os.Reveal(f)));
                 if (Converter.IsOffice(f))
                 {
                     m.Items.Add(new ToolStripSeparator());
@@ -1208,7 +1205,7 @@ namespace StudyShelf
 
         static void Shell(string path)
         {
-            try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
+            try { Os.Open(path); }
             catch (Exception ex) { Ui.Msg(null, ex.Message, "StudyShelf", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
 
@@ -1300,15 +1297,8 @@ namespace StudyShelf
         void AddFilesDialog(Subject s, string dir)
         {
             if (s == null || dir == null) return;
-            using (var dlg = new OpenFileDialog
-            {
-                Filter = L.T("Documents") + "|*.pdf;*.doc;*.docx;*.rtf;*.odt;*.ppt;*.pptx;*.pps;*.ppsx;*.odp;*.xls;*.xlsx;*.ods|" + L.T("All files") + "|*.*",
-                Multiselect = true, Title = L.F("Add files to {0}", Path.GetFileName(dir.TrimEnd('\\', '/')))
-            })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                CopyInto(dir, dlg.FileNames, s);
-            }
+            var picked = Os.AskOpen(this, L.F("Add files to {0}", Path.GetFileName(dir.TrimEnd('\\', '/'))), L.T("Documents") + "|*.pdf;*.doc;*.docx;*.rtf;*.odt;*.ppt;*.pptx;*.pps;*.ppsx;*.odp;*.xls;*.xlsx;*.ods|" + L.T("All files") + "|*.*");
+            if (picked.Length > 0) CopyInto(dir, picked, s);
         }
 
         static string UniquePath(string p)
@@ -1447,8 +1437,7 @@ namespace StudyShelf
             CloseViewsUnder(path);
             try
             {
-                if (isDir) Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(path, Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
-                else Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(path, Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
+                Os.Trash(path, isDir);
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Couldn\u2019t move it to the Recycle Bin"), MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
@@ -1566,7 +1555,7 @@ namespace StudyShelf
             m.Items.Add(Menus.Item(L.T("Save notes as a text file\u2026"), () => ExportNotesText(cur))); m.Items[m.Items.Count - 1].Enabled = has && cur.Notes.Count > 0;
             m.Items.Add(new ToolStripSeparator());
             m.Items.Add(Menus.Item(L.T("Open in its own program"), () => Shell(src))); m.Items[m.Items.Count - 1].Enabled = src != null;
-            m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => { try { Process.Start("explorer.exe", "/select,\"" + src + "\""); } catch { } })); m.Items[m.Items.Count - 1].Enabled = src != null;
+            m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => Os.Reveal(src))); m.Items[m.Items.Count - 1].Enabled = src != null;
             m.Items.Add(new ToolStripSeparator());
             m.Items.Add(Menus.Item(L.T("Focus mode") + "  (F11)", ToggleFocus, false, focusMode));
             Menus.Style(m);
@@ -1606,7 +1595,7 @@ namespace StudyShelf
             string now = L.Code;
             L.Init(old); // keep this window consistent until it closes
             if (now == old) return;
-            try
+            if (Os.Win) try
             {
                 // the "Add to StudyShelf" entry in File Explorer follows too
                 using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Classes\Directory\shell\StudyShelf", true))
@@ -1734,6 +1723,7 @@ namespace StudyShelf
                 case Keys.Control | Keys.P: DoPrint(); return true;
                 case Keys.Control | Keys.Shift | Keys.M: if (V != null && V.Doc != null) btnNote.PerformClick2(); return true;
                 case Keys.Control | Keys.Shift | Keys.H: if (V != null && V.HasSelection) DoHighlight(0, false); return true;
+                case Keys.Control | Keys.T: if (V != null && V.HasSelection) Translate(null); return true;
                 case Keys.Control | Keys.Z: if (!(search.Box.Focused || filter.Box.Focused || pageField.Box.Focused || editor.Box.Focused) && undoNote != null) { UndoDelete(); return true; } break;
                 case Keys.Control | Keys.Tab: case Keys.Control | Keys.PageDown: if (subjects.Count > 0) strip.SelectedIndex = (strip.SelectedIndex + 1) % (subjects.Count + 1); return true;
                 case Keys.Control | Keys.Shift | Keys.Tab: case Keys.Control | Keys.PageUp: if (subjects.Count > 0) strip.SelectedIndex = (strip.SelectedIndex - 1 + subjects.Count + 1) % (subjects.Count + 1); return true;
@@ -1762,6 +1752,100 @@ namespace StudyShelf
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
+        // ======================= translate =======================
+
+        /// <summary>Opens Google Translate in the browser with the selected text. Only happens when the user asks for it.</summary>
+        void Translate(string lang)
+        {
+            if (V == null || !V.HasSelection) return;
+            string text = V.SelectedText().Trim();
+            if (text.Length == 0) return;
+            if (lang == null) lang = S["translate"];
+            if (Array.IndexOf(L.Codes, lang) < 0)
+            {   // first time: ask for the language, then remember it
+                var m = Menus.New();
+                m.Items.Add(new ToolStripMenuItem(L.T("Translate into")) { Enabled = false });
+                for (int i = 0; i < L.Codes.Length; i++) { string code = L.Codes[i]; m.Items.Add(Menus.Item(L.Names[i], () => Translate(code))); }
+                Menus.Style(m);
+                if (selBar.Visible) m.Show(selBar, new Point(0, selBar.Height + Ui.Px(4))); else m.Show(V, new Point(Ui.Px(40), Ui.Px(40)));
+                return;
+            }
+            if (S["translate"] != lang) { S["translate"] = lang; S.Save(); }
+            foreach (var x in subjects) if (x.View != null) x.View.TranslateTo = lang;
+            selBar.Visible = false;
+            string url = "https://translate.google.com/?sl=auto&tl=" + lang + "&op=translate", q = Uri.EscapeDataString(text.Replace("\r\n", "\n"));
+            try
+            {
+                if (q.Length < 1800) Os.Open(url + "&text=" + q);
+                else
+                {   // too long for a web address
+                    Clipboard.SetText(text);
+                    Os.Open(url);
+                    ShowToast(L.T("Text copied. Paste it into the page with Ctrl+V."), 7000);
+                }
+            }
+            catch (Exception ex) { Ui.Msg(this, ex.Message, L.T("Translate online"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        }
+
+        // ======================= wheel & focus =======================
+
+        /// <summary>Scrolls what is under the pointer. Without this the wheel goes to the control with the keyboard focus, so the page looks frozen.</summary>
+        public bool PreFilterMessage(ref Message m)
+        {
+            const int Wheel = 0x020A, SideWheel = 0x020E;
+            if (m.Msg != Wheel && m.Msg != SideWheel) return false;
+            var from = FromHandle(m.HWnd) ?? FromChildHandle(m.HWnd);
+            if (from == null || from.FindForm() != this) return false; // a menu or a dialog
+            Control c = this;
+            while (true)
+            {
+                var next = c.GetChildAtPoint(c.PointToClient(MousePosition), GetChildAtPointSkip.Invisible);
+                if (next == null) break;
+                c = next;
+            }
+            if (c == this || c == from || c is TextBoxBase) return false;
+            var page = c as PdfView;
+            if (page != null) { page.TakeWheel(ref m); return true; }
+            if (m.Msg == SideWheel) return false;
+            int delta = (short)((long)m.WParam >> 16 & 0xFFFF);
+            var at = c.PointToClient(MousePosition);
+            typeof(Control).GetMethod("OnMouseWheel", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(c, new object[] { new HandledMouseEventArgs(MouseButtons.None, 0, at.X, at.Y, delta) });
+            return true;
+        }
+
+        bool wasMinimized;
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            if (WindowState == FormWindowState.Minimized) { wasMinimized = true; return; }
+            if (wasMinimized && IsHandleCreated) { wasMinimized = false; BeginInvoke((Action)Restored); }
+        }
+
+        protected override void OnActivated(EventArgs e)
+        {
+            base.OnActivated(e);
+            if (IsHandleCreated) BeginInvoke((Action)RefocusPage);
+        }
+
+        void Restored()
+        {
+            if (IsDisposed) return;
+            RoundCard();
+            if (V != null && !homeOn) V.Wake();
+            Invalidate(true);
+            RefocusPage();
+        }
+
+        /// <summary>Gives the page the keyboard again, unless the user is typing somewhere.</summary>
+        void RefocusPage()
+        {
+            if (IsDisposed || homeOn || V == null || !V.Visible || ActiveForm != this) return;
+            if (search.Box.Focused || filter.Box.Focused || pageField.Box.Focused || editor.Visible) return;
+            if (!V.Focused) V.Focus();
+        }
+
         // ======================= drag & drop =======================
 
         protected override void OnDragEnter(DragEventArgs e)
@@ -1788,8 +1872,23 @@ namespace StudyShelf
 
         // ======================= single instance =======================
 
+        void OpenFromOtherCopy(string text)
+        {
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            Activate(); BringToFront();
+            foreach (var f in text.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries)) OpenExternal(f.Trim());
+        }
+
         void StartPipeServer()
         {
+            if (!Os.Win)
+            {
+                var poll = new System.Windows.Forms.Timer { Interval = 400 };
+                poll.Tick += (o, e) => { if (closing) poll.Stop(); else foreach (var x in Os.TakeInbox().ToList()) OpenFromOtherCopy(x); };
+                poll.Start();
+                Os.WatchSideways(this, n => { if (Form.ActiveForm == this && V != null) V.ScrollSideways(n); });
+                return;
+            }
             var t = new Thread(() =>
             {
                 while (!closing)
@@ -1801,13 +1900,7 @@ namespace StudyShelf
                             server.WaitForConnection();
                             string text;
                             using (var r = new StreamReader(server)) text = r.ReadToEnd();
-                            var items = text.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-                            BeginInvoke((Action)(() =>
-                            {
-                                if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
-                                Activate(); BringToFront();
-                                foreach (var f in items) OpenExternal(f.Trim());
-                            }));
+                            BeginInvoke((Action)(() => OpenFromOtherCopy(text)));
                         }
                     }
                     catch { Thread.Sleep(1000); }

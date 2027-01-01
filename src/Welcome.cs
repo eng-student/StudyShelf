@@ -82,6 +82,8 @@ namespace StudyShelf
                 }
                 catch { /* fall back below */ }
             }
+            string picked;
+            if (Os.AskFolder(owner as Form, title, initial, out picked)) return picked;
             using (var d = new FolderBrowserDialog { Description = title, ShowNewFolderButton = false })
             {
                 if (!string.IsNullOrEmpty(initial)) d.SelectedPath = initial;

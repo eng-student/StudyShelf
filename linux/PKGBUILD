@@ -1,0 +1,25 @@
+# Maintainer: eng-student <eng-student@users.noreply.github.com>
+# Arch, Manjaro, EndeavourOS. Run makepkg in this folder, with ../StudyShelf.exe, ../LICENSE and libpdfium.so copied into it.
+pkgname=studyshelf
+pkgver=3.4
+pkgrel=1
+pkgdesc="Read your school files, one tab per subject"
+arch=('x86_64')
+url="https://eng-student.github.io/StudyShelf/"
+license=('GPL-3.0-or-later' 'Apache-2.0' 'BSD-3-Clause')
+depends=('mono' 'libgdiplus' 'libx11' 'libxi' 'zenity' 'glib2' 'xdg-utils' 'hicolor-icon-theme' 'inter-font' 'noto-fonts')
+optdepends=('libreoffice-fresh: open Word and PowerPoint files' 'libreoffice-still: open Word and PowerPoint files' 'gvfs: move files to the Trash')
+options=('!strip' '!debug')
+
+package() {
+  cd "$startdir"
+  local id=io.github.eng_student.StudyShelf s
+  install -Dm644 StudyShelf.exe "$pkgdir/usr/lib/studyshelf/StudyShelf.exe"
+  install -Dm755 libpdfium.so "$pkgdir/usr/lib/studyshelf/libpdfium.so"
+  install -Dm755 studyshelf "$pkgdir/usr/bin/studyshelf"
+  sed -i 's#/usr/lib64/#/usr/lib/#' "$pkgdir/usr/bin/studyshelf"
+  install -Dm644 $id.desktop "$pkgdir/usr/share/applications/$id.desktop"
+  install -Dm644 $id.metainfo.xml "$pkgdir/usr/share/metainfo/$id.metainfo.xml"
+  for s in 16 24 32 48 64 128 256; do install -Dm644 icon-$s.png "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/$id.png"; done
+  install -Dm644 licenses/* -t "$pkgdir/usr/share/licenses/studyshelf/"
+}

@@ -13,6 +13,8 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="lang.txt" LogicalName="lang.txt" />
+    <EmbeddedResource Include="lang-linux.txt" LogicalName="lang-linux.txt" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />

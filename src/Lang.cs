@@ -48,6 +48,19 @@ namespace StudyShelf
                             }
                         }
             }
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT)
+                using (var s = typeof(L).Assembly.GetManifestResourceStream("lang-linux.txt"))
+                    if (s != null)
+                        using (var r = new StreamReader(s, Encoding.UTF8))
+                        {
+                            string line;
+                            while ((line = r.ReadLine()) != null)
+                            {
+                                var p = line.Split('\u00A6');
+                                if (line.StartsWith("#") || p.Length <= col + 1 || p[col + 1].Length == 0) continue;
+                                nd[p[0].Replace("\\n", "\n")] = p[col + 1].Replace("\\n", "\n");
+                            }
+                        }
             d = nd;
         }
 

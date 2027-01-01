@@ -141,7 +141,7 @@ namespace StudyShelf
                 Theme.Icon(g, Ico.Folder, new RectangleF(x0, y + Ui.Px(3), Ui.Px(18), Ui.Px(18)), T.TextDim);
                 int nw = Ui.Measure(grp.Name, head);
                 Ui.Text(g, grp.Name, head, new Rectangle(x0 + Ui.Px(26), y, nw + Ui.Px(6), Ui.Px(24)), T.Text);
-                string info = L.N("subject", grp.Cards.Count) + (grp.Root != null ? "  \u00B7  " + (L.Rtl ? "\u202A" + grp.Root + "\u202C" : grp.Root) : "");
+                string info = L.N("subject", grp.Cards.Count) + (grp.Root != null ? "  \u00B7  " + (L.Rtl ? "\u202A" + Os.Short(grp.Root) + "\u202C" : Os.Short(grp.Root)) : "");
                 Ui.Text(g, info, small, new Rectangle(x0 + Ui.Px(34) + nw, y, w - nw - Ui.Px(80), Ui.Px(24)), T.TextDim, TextFormatFlags.PathEllipsis);
                 if (grp.Root != null)
                 {

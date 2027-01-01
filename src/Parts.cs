@@ -175,7 +175,7 @@ namespace StudyShelf
         static readonly string[,] Items =
         {
             { "Ctrl + O", "Open a file" }, { "Ctrl + N", "New subject" }, { "Ctrl + Shift + N", "New folder in this subject" }, { "Ctrl + F", "Find text in the document" }, { "F3 / Shift + F3", "Next / previous match" },
-            { "Ctrl + C", "Copy selected text" }, { "Ctrl + Shift + H", "Highlight selected text" }, { "Ctrl + Shift + M", "Add a sticky note" }, { "Double / triple click", "Select a word / the whole page" },
+            { "Ctrl + C", "Copy selected text" }, { "Ctrl + Shift + H", "Highlight selected text" }, { "Ctrl + Shift + M", "Add a sticky note" }, { "Ctrl + T", "Translate online" }, { "Double / triple click", "Select a word / the whole page" },
             { "Ctrl + G", "Go to page" }, { "Alt + \u2190", "Go back after a jump" },
             { "Ctrl + wheel / pinch", "Zoom around the pointer" }, { "Two fingers \u2194 / Shift + wheel", "Scroll left / right" },
             { "Ctrl + 0  /  Ctrl + 9  /  Ctrl + 1", "Fit width / fit page / 100%" },

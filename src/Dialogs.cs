@@ -32,6 +32,52 @@ namespace StudyShelf
         }
     }
 
+    /// <summary>Message box in the app's own style (Linux, where Mono's is hard to read).</summary>
+    class MsgDialog : Form
+    {
+        public static DialogResult Show(IWin32Window owner, string text, string title, MessageBoxButtons buttons)
+        {
+            using (var d = new MsgDialog(text, title, buttons, owner == null))
+                return d.ShowDialog(owner);
+        }
+
+        MsgDialog(string text, string title, MessageBoxButtons buttons, bool alone)
+        {
+            var T = Theme.Current;
+            Text = title;
+            FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; ShowInTaskbar = alone;
+            StartPosition = alone ? FormStartPosition.CenterScreen : FormStartPosition.CenterParent;
+            BackColor = T.Surface; ForeColor = T.Text; Font = Theme.Font(9.5f); KeyPreview = true; RightToLeft = L.Dir;
+            int pad = Ui.Px(24), w = Ui.Px(440), y = Ui.Px(20);
+            Controls.Add(new Label { Text = title, Font = Theme.Font(13f, FontStyle.Bold), AutoSize = false, Bounds = new Rectangle(pad, y, w - 2 * pad, Ui.Px(30)), ForeColor = T.Text });
+            y += Ui.Px(38);
+            int h = TextRenderer.MeasureText(text, Font, new Size(w - 2 * pad - Ui.Px(10), 0), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height + Ui.Px(12);
+            h = Math.Min(h, Ui.Px(420));
+            Controls.Add(new Label { Text = text, UseMnemonic = false, AutoSize = false, Bounds = new Rectangle(pad, y, w - 2 * pad, h), ForeColor = T.Text });
+            y += h + Ui.Px(14);
+            bool yesNo = buttons == MessageBoxButtons.YesNo;
+            DialogResult good = yesNo ? DialogResult.Yes : DialogResult.OK, bad = yesNo ? DialogResult.No : buttons == MessageBoxButtons.OKCancel ? DialogResult.Cancel : DialogResult.OK;
+            var ok = new IconButton(Ico.Plus, null, L.T(yesNo ? "Yes" : "OK")) { Primary = true, ShowIcon = false }; ok.FitSize();
+            ok.SetBounds(w - pad - Math.Max(ok.Width, Ui.Px(96)), y, Math.Max(ok.Width, Ui.Px(96)), ok.Height);
+            ok.Click += (o, e) => { DialogResult = good; };
+            Controls.Add(ok);
+            if (bad != good)
+            {
+                var no = new IconButton(Ico.Close, null, L.T(yesNo ? "No" : "Cancel")) { Outline = true, ShowIcon = false }; no.FitSize();
+                int nw = Math.Max(no.Width, Ui.Px(88)); no.SetBounds(ok.Left - Ui.Px(10) - nw, y, nw, no.Height);
+                no.Click += (o, e) => { DialogResult = bad; };
+                Controls.Add(no);
+            }
+            ClientSize = new Size(w, y + ok.Height + Ui.Px(20));
+            KeyDown += (o, e) =>
+            {
+                if (e.KeyCode == Keys.Enter) { DialogResult = good; e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Escape) DialogResult = bad;
+                else if (e.Control && e.KeyCode == Keys.C) { try { Clipboard.SetText(title + "\n\n" + text); } catch { } }
+            };
+        }
+    }
+
     /// <summary>Small themed dialog: a name field, plus optional location list and colour picker.</summary>
     class AskDialog : Form
     {

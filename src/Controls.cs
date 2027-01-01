@@ -112,6 +112,7 @@ namespace StudyShelf
 
         public static DialogResult Msg(IWin32Window owner, string text, string title, MessageBoxButtons b, MessageBoxIcon i)
         {
+            if (!Os.Win) return MsgDialog.Show(owner, text, title, b);
             return MessageBox.Show(owner, text, title, b, i, MessageBoxDefaultButton.Button1, L.Rtl ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : 0);
         }
 
@@ -119,6 +120,7 @@ namespace StudyShelf
         {
             var st = g.Save(); RectangleF q = r; bool mir = Unmirror(g, ref q); r = Rectangle.Round(q);
             extra = Direction(text, mir, extra);
+            if (!Os.Win && !L.Rtl) f = Theme.ArabicFont(text, f);
             // Preserve* flags: without them Windows ignores clipping and offsets set on the Graphics
             if (L.Rtl) DrawRtl(g, text, f, q, c, extra, false);
             else TextRenderer.DrawText(g, text, f, r, c, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine |

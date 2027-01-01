@@ -4,8 +4,14 @@
   var user = c.user || (auto ? h.split('.')[0] : ''), repo = c.repo || (auto && p[0]) || 'StudyShelf';
   if (user) {
     var g = 'https://github.com/' + user + '/' + repo;
-    var to = { download: g + '/releases/latest/download/StudyShelf-Setup.exe', code: g, issues: g + '/issues', releases: g + '/releases' };
+    var d = g + '/releases/latest/download/';
+    var to = { download: g + '/releases/latest/download/StudyShelf-Setup.exe', fedora: d + 'StudyShelf-Fedora.rpm', deb: d + 'StudyShelf-Ubuntu-Debian.deb', arch: d + 'StudyShelf-Arch.pkg.tar.zst', suse: d + 'StudyShelf-openSUSE.rpm', code: g, issues: g + '/issues', releases: g + '/releases' };
     document.querySelectorAll('[data-to]').forEach(function (a) { a.href = to[a.dataset.to]; });
+    // show the Linux downloads only when the latest release really has them
+    fetch('https://api.github.com/repos/' + user + '/' + repo + '/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+      if (rel && !rel.assets.some(function (x) { return x.name === 'StudyShelf-Ubuntu-Debian.deb'; }))
+        document.querySelectorAll('.linux').forEach(function (e) { e.hidden = true; });
+    }).catch(function () {});
   }
   if (c.kofi) document.querySelectorAll('[data-kofi]').forEach(function (e) {
     e.hidden = false;

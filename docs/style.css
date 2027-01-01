@@ -52,6 +52,9 @@ ol{padding-inline-start:1.4rem}
 ol li{padding-inline-start:.5rem;margin-bottom:1.1rem}
 ol li::marker{font-weight:600;color:var(--red)}
 strong{font-weight:550}
+code{font:.92em/1.5 ui-monospace,Consolas,monospace;background:#eef2fc;border-radius:4px;padding:.15em .4em;unicode-bidi:isolate;overflow-wrap:anywhere}
+.distros{margin:1.4rem 0 0}.distros dt{font-weight:550}.distros dd{margin:.25rem 0 1.1rem}
+[dir=rtl] .distros dt{unicode-bidi:plaintext;text-align:right}
 .qa{border-top:1px solid var(--line)}
 .qa h3{font-size:1.1rem;font-weight:550}
 .qa div div{margin-bottom:1.6rem;max-width:42rem}

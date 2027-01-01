@@ -284,3 +284,7 @@ LibreOffice could not convert this file.¦لم يتمكن LibreOffice من تح�
 something went wrong¦حدث خطأ ما¦un problème est survenu¦algo salió mal¦etwas ist schiefgelaufen¦bir sorun oluştu
 (Press Ctrl+C to copy this message.)¦(اضغط Ctrl+C لنسخ هذه الرسالة.)¦(Ctrl+C pour copier ce message.)¦(Pulsa Ctrl+C para copiar este mensaje.)¦(Ctrl+C kopiert diese Meldung.)¦(Bu iletiyi kopyalamak için Ctrl+C.)
 Add to StudyShelf¦إضافة إلى StudyShelf¦Ajouter à StudyShelf¦Añadir a StudyShelf¦Zu StudyShelf hinzufügen¦StudyShelf’e ekle
+That is the original file. Choose another name, so the original stays as it is.¦هذا هو الملف الأصلي. اختر اسما آخر ليبقى الأصل كما هو.¦C’est le fichier d’origine. Choisissez un autre nom pour qu’il reste intact.¦Ese es el archivo original. Elige otro nombre para que quede como está.¦Das ist die Originaldatei. Wähle einen anderen Namen, damit sie unverändert bleibt.¦Bu, özgün dosya. Olduğu gibi kalması için başka bir ad seçin.
+Translate online¦ترجمة عبر الإنترنت¦Traduire en ligne¦Traducir en línea¦Online übersetzen¦Çevrimiçi çevir
+Translate into¦الترجمة إلى¦Traduire en¦Traducir al¦Übersetzen in¦Şu dile çevir
+Text copied. Paste it into the page with Ctrl+V.¦تم نسخ النص. الصقه في الصفحة بـ Ctrl+V.¦Texte copié. Collez-le dans la page avec Ctrl+V.¦Texto copiado. Pégalo en la página con Ctrl+V.¦Text kopiert. Füge ihn mit Strg+V auf der Seite ein.¦Metin kopyalandı. Sayfaya Ctrl+V ile yapıştırın.

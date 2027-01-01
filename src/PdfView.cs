@@ -12,11 +12,12 @@ namespace StudyShelf
     /// <summary>One low-priority background thread that renders pages, newest request first.</summary>
     static class RenderQueue
     {
-        class Job { public Func<bool> Valid; public Func<Bitmap> Work; public Action<Bitmap> Done; }
+        class Job { public Func<bool> Valid; public Func<Bitmap> Work; public Action<Bitmap, bool> Done; }
         static readonly List<Job> jobs = new List<Job>();
         static Thread thread;
 
-        public static void Add(Func<bool> valid, Func<Bitmap> work, Action<Bitmap> done)
+        /// <summary>done gets the picture and whether the work was tried at all (false = no longer wanted when its turn came).</summary>
+        public static void Add(Func<bool> valid, Func<Bitmap> work, Action<Bitmap, bool> done)
         {
             lock (jobs)
             {
@@ -41,9 +42,9 @@ namespace StudyShelf
                     j = jobs[jobs.Count - 1];
                     jobs.RemoveAt(jobs.Count - 1);
                 }
-                Bitmap b = null;
-                try { lock (Pdfium.Lock) { if (j.Valid()) b = j.Work(); } } catch { }
-                try { j.Done(b); } catch { if (b != null) b.Dispose(); }
+                Bitmap b = null; bool tried = false;
+                try { lock (Pdfium.Lock) { if (j.Valid()) { tried = true; b = j.Work(); } } } catch { }
+                try { j.Done(b, tried); } catch { if (b != null) b.Dispose(); }
             }
         }
     }
@@ -71,10 +72,12 @@ namespace StudyShelf
 
         public event EventHandler PageChanged, ZoomChanged, SearchChanged, SelectionChanged;
         public event Action<string> SearchFor;
+        public event Action<string> TranslateRequested;          // language code, null = the one used last
         public event EventHandler MessageClick;
         // notes
         public List<Note> Notes = new List<Note>();
         public bool NoteMode;
+        public string TranslateTo;
         public event Action<Note, Point> NoteActivated;          // open the editor (point = client spot under the note)
         public event Action<int, PointF, Point> NotePlaceRequested;
         public event Action<int, bool> HighlightRequested;       // colour, with note
@@ -202,6 +205,14 @@ namespace StudyShelf
         /// <summary>Free bitmaps when this view is hidden.</summary>
         public void Trim() { gen++; ClearCache(); ClearStale(); }
 
+        /// <summary>After the window was minimized: forget unfinished work and draw again.</summary>
+        public void Wake()
+        {
+            gen++; pending.Clear(); failed.Clear();
+            if (Doc != null && Fit != FitMode.None) RebuildLayout(true, null);
+            Invalidate();
+        }
+
         public void SetDark(bool dark)
         {
             if (dark == DarkPages) return;
@@ -313,6 +324,7 @@ namespace StudyShelf
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
+            if (ClientSize.Width < Px(80) || ClientSize.Height < Px(40)) return; // Windows squeezes everything to nothing while minimized
             if (Doc != null && Fit != FitMode.None) RebuildLayout(true, null);
         }
 
@@ -407,6 +419,9 @@ namespace StudyShelf
 
         const int WM_MOUSEWHEEL = 0x020A;
 
+        /// <summary>A wheel message that Windows or Mono sent to another control while the pointer is over this page.</summary>
+        public void TakeWheel(ref Message m) { WndProc(ref m); }
+
         protected override void WndProc(ref Message m)
         {
             if (m.Msg == WM_MOUSEWHEEL)
@@ -432,6 +447,14 @@ namespace StudyShelf
                 return;
             }
             base.WndProc(ref m);
+        }
+
+        /// <summary>Two-finger left/right on Linux (see Os.WatchSideways). notches: -1 left, 1 right.</summary>
+        public bool ScrollSideways(int notches)
+        {
+            if (Doc == null || !Visible || !ClientRectangle.Contains(PointToClient(MousePosition))) return false;
+            ScrollBy(notches * Px(48), 0);
+            return true;
         }
 
         protected override void OnMouseWheel(MouseEventArgs e)
@@ -641,7 +664,7 @@ namespace StudyShelf
                 string uri = link as string;
                 if (uri != null && (uri.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || uri.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || uri.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase)))
                 {
-                    try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); } catch { }
+                    try { Os.Open(uri); } catch { }
                 }
             }
         }
@@ -748,11 +771,21 @@ namespace StudyShelf
             {
                 string sel = SelectedText().Trim();
                 m.Items.Add(Menus.Item(L.T("Copy"), CopySelection));
+                if (sel.Length > 0)
+                {
+                    var tr = new ToolStripMenuItem(L.T("Translate online"));
+                    for (int li = 0; li < L.Codes.Length; li++)
+                    {
+                        string code = L.Codes[li];
+                        tr.DropDownItems.Add(Menus.Item(L.Names[li], () => { if (TranslateRequested != null) TranslateRequested(code); }, false, TranslateTo == code));
+                    }
+                    m.Items.Add(tr);
+                }
                 if (sel.Length > 0 && sel.Length < 80)
                 {
                     string q = sel.Replace("\r\n", " ");
                     m.Items.Add(Menus.Item(L.F("Find \u201C{0}\u201D in this document", q.Length > 30 ? q.Substring(0, 30) + "\u2026" : q), () => { if (SearchFor != null) SearchFor(q); }));
-                    m.Items.Add(Menus.Item(L.T("Search the web for it"), () => { try { Process.Start(new ProcessStartInfo("https://www.google.com/search?q=" + Uri.EscapeDataString(q)) { UseShellExecute = true }); } catch { } }));
+                    m.Items.Add(Menus.Item(L.T("Search the web for it"), () => { try { Os.Open("https://www.google.com/search?q=" + Uri.EscapeDataString(q)); } catch { } }));
                 }
                 m.Items.Add(new ToolStripSeparator());
             }
@@ -1099,14 +1132,19 @@ namespace StudyShelf
             RenderQueue.Add(
                 () => g == gen && doc == Doc && p >= visFirst - 1 && p <= visLast + 1,
                 () => doc.Render(p, w, h, dark),
-                bmp =>
+                (bmp, tried) =>
                 {
                     if (IsDisposed || !IsHandleCreated) { if (bmp != null) bmp.Dispose(); return; }
                     BeginInvoke((Action)(() =>
                     {
                         if (g != gen) { if (bmp != null) bmp.Dispose(); return; }
                         pending.Remove(p);
-                        if (bmp == null) { if (p >= visFirst && p <= visLast) failed.Add(p); return; }
+                        if (bmp == null)
+                        {
+                            if (p < visFirst || p > visLast) return;
+                            if (tried) failed.Add(p); else Invalidate(); // skipped while out of sight, but visible again: ask again
+                            return;
+                        }
                         Bitmap old;
                         if (cache.TryGetValue(p, out old)) old.Dispose();
                         cache[p] = bmp;
