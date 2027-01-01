@@ -12,8 +12,11 @@ A free app for Windows and Linux that keeps your school files in one window, wit
 - Opens Word, PowerPoint and Excel files as PDFs with a built-in converter, so you don't need Office
 - Highlights and notes that never change your original PDF, with export to a PDF copy
 - Translates the text you select (opens Google Translate in your browser)
-- Search, chapters, text selection, printing, dark theme and night mode
-- Remembers the page you stopped on in every file
+- Finds any file in any subject (Ctrl+K), and words inside a file
+- White, warm or night pages, dark theme and six accent colours
+- Small pictures of every page, chapters, text selection and printing
+- Stars for the files you need most, and the page you stopped on in every file
+- Counts your reading time per day (only on your computer) and has a focus timer
 - English, Arabic (right-to-left), French, Spanish, German and Turkish
 
 StudyShelf has no account, no ads and no tracking. See [what it does with your data](docs/privacy.html).

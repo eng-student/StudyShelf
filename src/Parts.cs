@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Printing;
@@ -119,19 +119,39 @@ namespace StudyShelf
     /// <summary>Two-option switch ("Files | Contents").</summary>
     class Segmented : Painted
     {
-        public string[] Options;
-        int sel;
-        public bool[] Enabled2;
+        public readonly string[] Options; readonly Ico[] icons;
+        public readonly int[] Badge;
+        public readonly bool[] Enabled2;
+        int sel, hover = -1;
         public event EventHandler Changed;
-        readonly Font f = Theme.Font(9.25f);
-        public Segmented(params string[] options) { Options = options; Enabled2 = options.Select(o => true).ToArray(); Height = Ui.Px(32); Cursor = Cursors.Hand; }
-        public int Selected { get { return sel; } set { if (value == sel) return; sel = value; Invalidate(); if (Changed != null) Changed(this, EventArgs.Empty); } }
-        protected override void OnMouseDown(MouseEventArgs e)
+        readonly Font f = Theme.Font(9.25f), bf = Theme.Font(7.5f, FontStyle.Bold);
+
+        /// <summary>The chosen part shows its name; the others only an icon (name in the tip).</summary>
+        public Segmented(string[] options, Ico[] icons)
         {
-            base.OnMouseDown(e);
-            int i = Math.Max(0, Math.Min(Options.Length - 1, Ui.Mx(this, e.X) * Options.Length / Math.Max(1, Width)));
-            if (Enabled2[i]) Selected = i;
+            Options = options; this.icons = icons; Badge = new int[options.Length];
+            Enabled2 = options.Select(o => true).ToArray(); Height = Ui.Px(32); Cursor = Cursors.Hand;
         }
+
+        public int Selected { get { return sel; } set { if (value == sel) return; sel = value; Invalidate(); if (Changed != null) Changed(this, EventArgs.Empty); } }
+
+        Rectangle Part(int i)
+        {
+            int small = Math.Min(Ui.Px(46), Width / (Options.Length + 1)), big = Width - small * (Options.Length - 1);
+            return new Rectangle(i * small + (i > sel ? big - small : 0), 0, i == sel ? big : small, Height);
+        }
+
+        int At(int x) { x = Ui.Mx(this, x); for (int i = 0; i < Options.Length; i++) if (Part(i).Contains(x, 1)) return i; return -1; }
+
+        protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); int i = At(e.X); if (i >= 0 && Enabled2[i]) Selected = i; }
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            int h = At(e.X);
+            if (h != hover) { hover = h; Invalidate(); Ui.SetTip(this, h >= 0 && h != sel ? Options[h] : null); }
+        }
+        protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hover = -1; Invalidate(); }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             var T = Theme.Current; var g = e.Graphics;
@@ -139,12 +159,22 @@ namespace StudyShelf
             Ui.Mirror(g, this);
             Ui.Smooth(g);
             Theme.FillRound(g, T.Dark ? T.Surface : T.Pressed, new RectangleF(0, 0, Width, Height), Ui.Px(8));
-            float w = Width / (float)Options.Length;
             for (int i = 0; i < Options.Length; i++)
             {
-                var r = new RectangleF(i * w + Ui.Px(3), Ui.Px(3), w - Ui.Px(6), Height - Ui.Px(6));
+                var q = Part(i); var r = Rectangle.Inflate(q, -Ui.Px(3), -Ui.Px(3));
                 if (i == sel) Theme.FillRound(g, T.Dark ? T.Pressed : T.Surface, r, Ui.Px(6));
-                Ui.Text(g, Options[i], f, Rectangle.Round(r), !Enabled2[i] ? Theme.Mix(T.TextDim, T.Bg, 0.4f) : i == sel ? T.Text : T.TextDim, TextFormatFlags.HorizontalCenter);
+                var c = i == sel ? T.Accent : i == hover ? T.Text : T.TextDim;
+                int ic = Ui.Px(17);
+                if (i != sel)
+                {
+                    Theme.Icon(g, icons[i], new RectangleF(r.X + (r.Width - ic) / 2f, r.Y + (r.Height - ic) / 2f, ic, ic), c);
+                    if (Badge[i] > 0) using (var b = new SolidBrush(T.Accent)) g.FillEllipse(b, r.X + r.Width / 2f + Ui.Px(6), r.Y + Ui.Px(3), Ui.Px(7), Ui.Px(7));
+                    continue;
+                }
+                string t = Options[i] + (Badge[i] > 0 ? "  " + Badge[i] : "");
+                int tw = Math.Min(Ui.Measure(t, f) + Ui.Px(8), r.Width - ic - Ui.Px(12)), x = r.X + (r.Width - tw - ic - Ui.Px(4)) / 2;
+                Theme.Icon(g, icons[i], new RectangleF(x, r.Y + (r.Height - ic) / 2f, ic, ic), c);
+                Ui.Text(g, t, f, new Rectangle(x + ic + Ui.Px(4), r.Y, tw, r.Height), T.Text);
             }
         }
     }
@@ -175,12 +205,12 @@ namespace StudyShelf
         static readonly string[,] Items =
         {
             { "Ctrl + O", "Open a file" }, { "Ctrl + N", "New subject" }, { "Ctrl + Shift + N", "New folder in this subject" }, { "Ctrl + F", "Find text in the document" }, { "F3 / Shift + F3", "Next / previous match" },
-            { "Ctrl + C", "Copy selected text" }, { "Ctrl + Shift + H", "Highlight selected text" }, { "Ctrl + Shift + M", "Add a sticky note" }, { "Ctrl + T", "Translate online" }, { "Double / triple click", "Select a word / the whole page" },
+            { "Ctrl + C", "Copy selected text" }, { "Ctrl + Shift + H", "Highlight selected text" }, { "Ctrl + Shift + M", "Add a sticky note" }, { "Ctrl + T", "Translate online" }, { "Ctrl + K", "Find a file in any subject" }, { "Double / triple click", "Select a word / the whole page" },
             { "Ctrl + G", "Go to page" }, { "Alt + \u2190", "Go back after a jump" },
             { "Ctrl + wheel / pinch", "Zoom around the pointer" }, { "Two fingers \u2194 / Shift + wheel", "Scroll left / right" },
             { "Ctrl + 0  /  Ctrl + 9  /  Ctrl + 1", "Fit width / fit page / 100%" },
             { "Ctrl + Tab", "Next subject" }, { "Ctrl + Shift + Tab", "Previous subject" }, { "Alt + Home", "Home: folders and recent files" },
-            { "Ctrl + L", "Filter files" }, { "Ctrl + B", "Show / hide sidebar" }, { "Ctrl + D", "Night mode pages" },
+            { "Ctrl + L", "Filter files" }, { "Ctrl + B", "Show / hide sidebar" }, { "Ctrl + D", "Page colour: white, warm, night" },
             { "Ctrl + P", "Print" }, { "F11", "Focus mode (Esc to leave)" }, { "F5", "Refresh folders" },
             { "Space / Page Down", "Next screen" },
         };
@@ -253,7 +283,7 @@ namespace StudyShelf
                         // render at ~200 dpi, enough for text without huge memory use
                         int pw = (int)(w / 100f * 200), ph = (int)(h / 100f * 200);
                         Bitmap bmp;
-                        lock (Pdfium.Lock) bmp = doc.Render(page, pw, ph, false);
+                        lock (Pdfium.Lock) bmp = doc.Render(page, pw, ph, 0);
                         if (bmp != null)
                         {
                             using (bmp)

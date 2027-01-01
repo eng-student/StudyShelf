@@ -7,7 +7,7 @@
 %global appid io.github.eng_student.StudyShelf
 
 Name:           studyshelf
-Version:        3.4
+Version:        3.5
 Release:        1%{?dist}
 Summary:        Read your school files, one tab per subject
 License:        GPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause
@@ -90,7 +90,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{appid}.metai
 %{_datadir}/icons/hicolor/*/apps/%{appid}.png
 
 %changelog
-* Fri Jan 01 2027 eng-student <eng-student@users.noreply.github.com> - 3.4-1
+* Fri Jan 01 2027 eng-student <eng-student@users.noreply.github.com> - 3.5-1
+- Warm and night page colours, page thumbnails, starred files, accent colours
+- Search in all subjects, focus timer and reading time per day
 - Scrolling no longer stops after minimizing or switching subjects
 - Translate selected text in the browser
 

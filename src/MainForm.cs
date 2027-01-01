@@ -73,7 +73,10 @@ namespace StudyShelf
         readonly System.Windows.Forms.Timer refreshTimer = new System.Windows.Forms.Timer { Interval = 1200 };
         readonly System.Windows.Forms.Timer keyOpenTimer = new System.Windows.Forms.Timer { Interval = 320 };
         readonly List<FileSystemWatcher> watchers = new List<FileSystemWatcher>();
-        bool sidebarOn, darkPages, focusMode, suppress, closing, toastIsConv;
+        int tone; StudyLog log; PageStrip pages; IconButton btnStar, timerBtn;
+        readonly System.Windows.Forms.Timer studyTimer = new System.Windows.Forms.Timer { Interval = 1000 };
+        DateTime focusEnd; int focusLen, studyTicks; bool focusDone;
+        bool sidebarOn, focusMode, suppress, closing, toastIsConv;
         int sidebarWidth;
         string keyOpenPath, startTab;
         FormWindowState preFocusState;
@@ -99,8 +102,10 @@ namespace StudyShelf
             opened = S.GetList("opened.").Where(File.Exists).ToList();
             hidden = S.GetList("hidden.");
             sidebarOn = S.GetBool("sidebar", true);
-            darkPages = S.GetBool("dark", false);
+            tone = Math.Max(0, Math.Min(2, S.GetInt("tone", S.GetBool("dark", false) ? 2 : 0)));
+            log = new StudyLog(S);
             sidebarWidth = Math.Max(Ui.Px(200), S.GetInt("sidebarWidth", Ui.Px(290)));
+            Theme.SetAccent(S.GetInt("accent", 0));
             Theme.Apply(S["theme"] ?? "system");
             startTab = S["tab"];
 
@@ -116,12 +121,18 @@ namespace StudyShelf
             gearBtn = new IconButton(Ico.Gear, L.T("Settings and more"));
             gearBtn.Click += (o, e) => ShowSettingsMenu();
             header.SetFill(strip);
-            header.AddRight(gearBtn, new Sep(), fileBtn, addBtn);
+            timerBtn = new IconButton(Ico.Timer, L.T("Focus timer"));
+            timerBtn.Click += (o, e) => ShowTimerMenu();
+            header.AddRight(gearBtn, timerBtn, new Sep(), fileBtn, addBtn);
+            studyTimer.Tick += (o, e) => StudyTick();
+            studyTimer.Start();
 
             // ---------- sidebar ----------
             sidebar = new Panel { Dock = L.Rtl ? DockStyle.Right : DockStyle.Left, Width = sidebarWidth };
             sideHead = new SideHeader();
-            seg = new Segmented(L.T("Files"), L.T("Contents"), L.T("Notes"));
+            seg = new Segmented(new[] { L.T("Files"), L.T("Contents"), L.T("Pages"), L.T("Notes") }, new[] { Ico.File, Ico.List, Ico.Pages, Ico.Note });
+            pages = new PageStrip { Visible = false };
+            pages.PageChosen += p => { if (V != null) { V.GoToPage(p); FocusView(); } };
             seg.Changed += (o, e) => ShowSideMode();
             filter = new TextField(L.T("Filter files\u2026") + "  (Ctrl+L)");
             filter.Box.TextChanged += (o, e) => { if (!suppress && cur != null) { cur.Filter = filter.Text.Trim(); FillFiles(cur, true); } };
@@ -139,6 +150,7 @@ namespace StudyShelf
             };
             files.NodeContext += (n, p) => ShowNodeMenu(n, p);
             files.Progress = Progress;
+            files.Starred = IsStarred;
             outline = new FileList { Visible = false };
             outline.OutlineActivated += n => { if (cur != null && n.Page >= 0) { cur.View.GoToPage(n.Page); cur.View.Focus(); } };
             sidePlus = new IconButton(Ico.Plus, L.T("Add files or a new folder to this subject"));
@@ -163,7 +175,7 @@ namespace StudyShelf
             notesList.NoteContext += (n, p) => ShowNoteMenu(n, notesList, p);
             exportBtn = new IconButton(Ico.Save, L.T("Save your notes as a PDF copy or a text file"), L.T("Export notes\u2026")) { Outline = true, Visible = false };
             exportBtn.Click += (o, e) => ShowExportMenu(exportBtn, new Point(L.Rtl ? exportBtn.Width : 0, exportBtn.Height + Ui.Px(4)));
-            sidebar.Controls.AddRange(new Control[] { sideHead, sidePlus, seg, filter, exportBtn, files, outline, notesList });
+            sidebar.Controls.AddRange(new Control[] { sideHead, sidePlus, seg, filter, exportBtn, files, outline, pages, notesList });
             sidebar.Layout += (o, e) => LayoutSidebar();
             splitter = new Splitter { Dock = L.Rtl ? DockStyle.Right : DockStyle.Left, Width = Ui.Px(6), MinSize = Ui.Px(200), MinExtra = Ui.Px(360) };
             splitter.SplitterMoved += (o, e) => { sidebarWidth = sidebar.Width; };
@@ -218,13 +230,16 @@ namespace StudyShelf
             overlay.DragDrop += (o, e) => { overlay.Visible = false; HandleDrop(e); };
             home = new HomeView { Visible = false };
             home.Thumb = ThumbFor;
+            home.FindFile += FindAnyFile;
+            home.Log = log;
             home.OpenRecent += r => OpenExternal(r.Path);
             home.RecentContext += (r, p) =>
             {
                 var m = Menus.New();
                 m.Items.Add(Menus.Item(L.T("Open"), () => OpenExternal(r.Path)));
+                m.Items.Add(Menus.Item(IsStarred(r.Path) ? L.T("Remove star") : L.T("Add star"), () => ToggleStar(r.Path)));
                 m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => Os.Reveal(r.Path)));
-                m.Items.Add(Menus.Item(L.T("Remove from Continue reading"), () => { S["seen." + r.Path] = null; S.Save(); BuildHome(); }));
+                if (S["seen." + r.Path] != null) m.Items.Add(Menus.Item(L.T("Remove from Continue reading"), () => { S["seen." + r.Path] = null; S.Save(); BuildHome(); }));
                 Menus.Style(m); m.Show(home, p);
             };
             home.OpenSubject += i => SelectSubject(i);
@@ -278,6 +293,8 @@ namespace StudyShelf
             btnBack = new IconButton(Ico.Back, L.T("Go back") + " (Alt+\u2190)") { Visible = false };
             btnBack.Click += (o, e) => { if (V != null) V.GoBack(); UpdateUi(); };
             title = new TitleLabel();
+            btnStar = new IconButton(Ico.Star, L.T("Star this file to keep it on Home")) { Visible = false };
+            btnStar.Click += (o, e) => { if (cur != null && cur.OpenFile != null) ToggleStar(cur.OpenFile); };
 
             pageField = new TextField("") { HasIcon = false, Clearable = false, Center = true, Width = Ui.Px(48) };
             Ui.SetTip(pageField.Box, L.T("Go to page") + " (Ctrl+G)");
@@ -309,10 +326,15 @@ namespace StudyShelf
                 if (V.NoteMode) ShowToast(L.T("Click where you want the note"), 2500);
                 V.Focus();
             };
-            btnNight = new IconButton(Ico.Moon, L.T("Night mode pages") + " (Ctrl+D)");
-            btnNight.Click += (o, e) => SetDarkPages(!darkPages);
+            btnNight = new IconButton(Ico.Moon, L.T("Page colour: white, warm, night") + " (Ctrl+D)");
+            btnNight.Click += (o, e) =>
+            {
+                var m = Menus.New();
+                AddToneItems(m.Items);
+                Menus.Style(m); Menus.Under(m, btnNight, btnNight.ClientRectangle, false);
+            };
 
-            search = new TextField(L.T("Find in document")) { Width = Ui.Px(200) };
+            search = new TextField(L.T("Find in document")) { Width = Ui.Px(170) };
             search.Box.KeyDown += (o, e) =>
             {
                 if (e.KeyCode == Keys.Enter) { DoSearch(e.Shift ? -1 : 1); e.SuppressKeyPress = true; }
@@ -327,7 +349,7 @@ namespace StudyShelf
             btnMore = new IconButton(Ico.More, L.T("More: print, save, open in its program\u2026"));
             btnMore.Click += (o, e) => ShowMoreMenu();
 
-            toolbar.AddLeft(btnSidebar, btnBack);
+            toolbar.AddLeft(btnSidebar, btnBack, btnStar);
             toolbar.SetFill(title);
             // listed right-to-left
             toolbar.AddRight(btnMore, new Sep(), btnNext, btnPrev, hitLbl, search, new Sep(), btnNight, btnNote, btnFitP, btnFitW, new Sep(),
@@ -344,12 +366,13 @@ namespace StudyShelf
             y += Ui.Px(56);
             seg.SetBounds(pad, y, w - 2 * pad, Ui.Px(32)); y += Ui.Px(40);
             filter.Visible = seg.Selected == 0;
-            exportBtn.Visible = seg.Selected == 2 && cur != null && cur.Notes.Count > 0;
+            exportBtn.Visible = seg.Selected == 3 && cur != null && cur.Notes.Count > 0;
             if (seg.Selected == 0) { filter.SetBounds(pad, y, w - 2 * pad, Ui.Px(32)); y += Ui.Px(38); }
             else if (exportBtn.Visible) { exportBtn.Location = new Point(Ui.Fx(pad, exportBtn.Width, w), y); y += Ui.Px(40); }
             files.SetBounds(Ui.Px(4), y, w - Ui.Px(8), Math.Max(10, h - y - Ui.Px(4)));
             outline.SetBounds(Ui.Px(4), y, w - Ui.Px(8), Math.Max(10, h - y - Ui.Px(4)));
             notesList.SetBounds(Ui.Px(4), y, w - Ui.Px(8), Math.Max(10, h - y - Ui.Px(4)));
+            pages.SetBounds(Ui.Px(4), y, w - Ui.Px(8), Math.Max(10, h - y - Ui.Px(4)));
         }
 
         void RoundCard()
@@ -364,12 +387,12 @@ namespace StudyShelf
             var T = Theme.Current;
             BackColor = T.Bg;
             header.BackColor = body.BackColor = sidebar.BackColor = splitter.BackColor = T.Bg;
-            files.BackColor = outline.BackColor = notesList.BackColor = T.Bg;
+            files.BackColor = outline.BackColor = notesList.BackColor = pages.BackColor = T.Bg;
             card.BackColor = toolbar.BackColor = T.Surface;
             viewHost.BackColor = T.Content;
             filter.ApplyTheme(); search.ApplyTheme(); pageField.ApplyTheme();
             Theme.TitleBar(this);
-            Theme.Scrollbars(files); Theme.Scrollbars(outline);
+            Theme.Scrollbars(files); Theme.Scrollbars(outline); Theme.Scrollbars(pages);
             foreach (var s in subjects) if (s.View != null) { Theme.Scrollbars(s.View); s.View.Invalidate(); }
             InvalidateAll(this);
         }
@@ -561,9 +584,11 @@ namespace StudyShelf
         {
             files.Visible = seg.Selected == 0;
             outline.Visible = seg.Selected == 1;
-            notesList.Visible = seg.Selected == 2;
+            pages.Visible = seg.Selected == 2;
+            notesList.Visible = seg.Selected == 3;
+            FillPages();
             if (cur != null && seg.Selected == 1) FillOutline(cur);
-            if (seg.Selected == 2) FillNotes();
+            if (seg.Selected == 3) FillNotes();
             LayoutSidebar();
         }
 
@@ -573,13 +598,13 @@ namespace StudyShelf
         {
             var s = cur;
             int n = s == null || homeOn ? 0 : s.Notes.Count;
-            seg.Options[2] = n > 0 ? L.T("Notes") + " " + n : L.T("Notes");
+            seg.Badge[3] = n;
             seg.Invalidate();
             notesList.BackColor = Theme.Current.Bg;
             notesList.SetNotes(s == null ? null : s.Notes, s == null || s.View == null || s.View.Doc == null
                 ? L.T("Open a file to see its notes.")
                 : L.T("No notes yet.\n\nSelect text to highlight it, or use the note button in the toolbar to stick a note anywhere on the page."));
-            if (seg.Selected == 2) LayoutSidebar();
+            if (seg.Selected == 3) LayoutSidebar(); else if (seg.Selected == 2) FillPages();
         }
 
         void NotesChanged(Subject s)
@@ -843,7 +868,7 @@ namespace StudyShelf
         {
             home.SubjectCount = subjects.Count(x => !x.IsOpened);
             home.FileCount = subjects.Sum(x => x.Count);
-            home.Recents = RecentFiles(12).Select(f =>
+            Func<string, HomeView.Recent> info = f =>
             {
                 var h = HostOf(f);
                 return new HomeView.Recent
@@ -851,7 +876,9 @@ namespace StudyShelf
                     Path = f, Name = Path.GetFileNameWithoutExtension(f), Subject = h != null ? h.Title : Path.GetFileName(Path.GetDirectoryName(f)),
                     Color = h != null ? ColorOf(h) : Color.Gray, Page = Math.Max(0, S.GetPage(f)), Pages = S.GetInt("pages." + f, 0), Office = Converter.IsOffice(f)
                 };
-            }).ToList();
+            };
+            home.Recents = RecentFiles(12).Select(info).ToList();
+            home.Starred = S.Keys.Where(k => k.StartsWith("star.", StringComparison.Ordinal)).OrderByDescending(k => S.GetLong(k)).Select(k => k.Substring(5)).Where(File.Exists).Take(12).Select(info).ToList();
             var groups = new List<HomeView.Group>();
             foreach (var r in roots)
             {
@@ -902,7 +929,7 @@ namespace StudyShelf
                     var sz = d.PageSizes[p];
                     int h = (int)(w * sz.Height / sz.Width);
                     if (h > w * 2) h = w * 2;
-                    return d.Render(p, w, Math.Max(1, h), false);
+                    return d.Render(p, w, Math.Max(1, h), 0);
                 }
             }, (bmp, tried) =>
             {
@@ -925,8 +952,8 @@ namespace StudyShelf
         void CreateView(Subject s)
         {
             var v = new PdfView { Dock = DockStyle.Fill, Visible = false };
-            v.SetDark(darkPages);
-            v.PageChanged += (o, e) => { if (s == cur) { UpdatePageUi(); if (v.Doc != null) { S.SetPage(v.SourcePath, v.CurrentPage); files.Invalidate(); } } };
+            v.SetTone(tone);
+            v.PageChanged += (o, e) => { if (s == cur) { UpdatePageUi(); if (v.Doc != null) { S.SetPage(v.SourcePath, v.CurrentPage); files.Invalidate(); if (seg.Selected == 2) pages.SetCurrent(v.CurrentPage, true); } } };
             v.ZoomChanged += (o, e) => { if (s == cur) UpdateZoomUi(); if (v.Doc != null) S["zoom." + v.SourcePath] = v.ZoomSpec; };
             v.SearchChanged += (o, e) => { if (s == cur) UpdateSearchUi(); };
             v.SearchFor += q => { search.Text = q; if (V != null) V.Search(q); };
@@ -1157,6 +1184,7 @@ namespace StudyShelf
             {
                 string f = n.Path;
                 m.Items.Add(Menus.Item(L.T("Open"), () => OpenIn(cur, f)));
+                m.Items.Add(Menus.Item(IsStarred(f) ? L.T("Remove star") : L.T("Add star"), () => ToggleStar(f)));
                 m.Items.Add(Menus.Item(L.T("Open in its own program"), () => Shell(f)));
                 m.Items.Add(Menus.Item(L.T("Show in File Explorer"), () => Os.Reveal(f)));
                 if (Converter.IsOffice(f))
@@ -1454,6 +1482,14 @@ namespace StudyShelf
             look.DropDownItems.Add(Menus.Item(L.T("Match Windows"), () => SetTheme("system"), false, Theme.Mode == "system"));
             look.DropDownItems.Add(Menus.Item(L.T("Light"), () => SetTheme("light"), false, Theme.Mode == "light"));
             look.DropDownItems.Add(Menus.Item(L.T("Dark"), () => SetTheme("dark"), false, Theme.Mode == "dark"));
+            look.DropDownItems.Add(new ToolStripSeparator());
+            for (int ai = 0; ai < Theme.AccentNames.Length; ai++)
+            {
+                int ac = ai; var dot = new Bitmap(Ui.Px(14), Ui.Px(14));
+                using (var dg = Graphics.FromImage(dot)) { Ui.Smooth(dg); using (var br = new SolidBrush(Theme.AccentSample(ai))) dg.FillEllipse(br, 1, 1, dot.Width - 2, dot.Height - 2); }
+                bool on = S.GetInt("accent", 0) == ai;
+                look.DropDownItems.Add(new ToolStripMenuItem(L.T(Theme.AccentNames[ai]) + (on ? "  \u2713" : ""), dot, (o, e) => { S["accent"] = ac.ToString(); S.Save(); Theme.SetAccent(ac); Theme.Apply(Theme.Mode); }));
+            }
             m.Items.Add(look);
             var lang = new ToolStripMenuItem(L.Code == "en" ? "Language" : L.T("Language") + "  (Language)");
             lang.DropDownItems.Add(Menus.Item(L.T("Match Windows"), () => SetLanguage(null), false, S["lang"] == null));
@@ -1464,7 +1500,9 @@ namespace StudyShelf
                 lang.DropDownItems.Add(Menus.Item(L.Names[li], () => SetLanguage(code), false, S["lang"] == code));
             }
             m.Items.Add(lang);
-            m.Items.Add(Menus.Item(L.T("Night mode pages"), () => SetDarkPages(!darkPages), false, darkPages));
+            var tones = new ToolStripMenuItem(L.T("Page colour"));
+            AddToneItems(tones.DropDownItems);
+            m.Items.Add(tones);
             m.Items.Add(new ToolStripSeparator());
 
             var recent = new ToolStripMenuItem(L.T("Recent files"));
@@ -1580,10 +1618,96 @@ namespace StudyShelf
             if (btnSidebar != null) { btnSidebar.Toggled = !on; btnSidebar.Invalidate(); }
         }
 
-        void SetDarkPages(bool on)
+        void SetTone(int t)
         {
-            darkPages = on; btnNight.Toggled = on; btnNight.Invalidate();
-            foreach (var s in subjects) if (s.View != null) s.View.SetDark(on);
+            tone = t; btnNight.Toggled = t != 0; btnNight.Invalidate();
+            foreach (var s in subjects) if (s.View != null) s.View.SetTone(t);
+            FillPages();
+        }
+
+        void AddToneItems(ToolStripItemCollection items)
+        {
+            string[] names = { "White", "Warm", "Night" };
+            for (int i = 0; i < names.Length; i++) { int t = i; items.Add(Menus.Item(L.T(names[i]), () => SetTone(t), false, tone == t)); }
+        }
+
+        void FillPages()
+        {
+            if (seg.Selected != 2 || cur == null || homeOn) { pages.Clear(); return; }
+            var d = V == null ? null : V.Doc;
+            pages.Set(d, d == null ? null : V.SourcePath, d == null ? -1 : Math.Max(0, V.CurrentPage), tone, cur.Notes.Select(n => n.Page), L.T("Open a file to see its pages."));
+        }
+
+        // ======================= stars, quick open, study time =======================
+
+        bool IsStarred(string path) { return S["star." + path] != null; }
+
+        void ToggleStar(string path)
+        {
+            bool on = !IsStarred(path);
+            S["star." + path] = on ? DateTime.UtcNow.Ticks.ToString() : null; S.Save();
+            files.Invalidate(); UpdateStar();
+            if (homeOn) BuildHome(); else ShowToast(on ? L.T("Starred. You will find it on Home.") : L.T("Star removed"), 2200);
+        }
+
+        void UpdateStar()
+        {
+            bool has = cur != null && cur.OpenFile != null;
+            bool was = btnStar.Visible;
+            btnStar.Toggled = has && IsStarred(cur.OpenFile);
+            btnStar.Visible = has; btnStar.Invalidate();
+            if (was != has) toolbar.PerformLayout();
+        }
+
+        void FindAnyFile()
+        {
+            var list = new List<FileNode>(); var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var s in subjects)
+            {
+                Action<List<FileNode>> walk = null;
+                walk = l => { foreach (var n in l) { if (n.IsFolder) walk(n.Children); else if (seen.Add(n.Path)) list.Add(new FileNode { Path = n.Path, Name = n.Name + "  \u00B7  " + s.Title }); } };
+                walk(s.Nodes);
+            }
+            string f = QuickOpen.Ask(this, list, null);
+            if (f != null) OpenExternal(f);
+        }
+
+        void StudyTick()
+        {
+            if (focusLen > 0)
+            {
+                var left = focusEnd - DateTime.Now;
+                if (left <= TimeSpan.Zero)
+                {
+                    int len = focusLen; focusLen = 0; focusDone = true;
+                    timerBtn.Primary = true; timerBtn.SetLabel(L.T("Take a break"));
+                    try { System.Media.SystemSounds.Exclamation.Play(); } catch { }
+                    if (!homeOn) ShowToast(L.F("{0} minutes done. Time for a break.", len), 8000);
+                }
+                else timerBtn.SetLabel(((int)Math.Ceiling(left.TotalSeconds) / 60).ToString("00") + ":" + ((int)Math.Ceiling(left.TotalSeconds) % 60).ToString("00"));
+            }
+            if (++studyTicks % 10 != 0) return;
+            log.Tick(ActiveForm == this && !homeOn && V != null && V.Doc != null, DateTime.Now);
+            if (studyTicks % 120 == 0) S.Save();
+        }
+
+        void StartFocus(int minutes)
+        {
+            focusDone = false; focusLen = minutes; timerBtn.Primary = false; timerBtn.Toggled = minutes > 0;
+            if (minutes > 0) { focusEnd = DateTime.Now.AddMinutes(minutes); log.LastInput = DateTime.Now; StudyTick(); }
+            else { timerBtn.SetLabel(null); timerBtn.Invalidate(); }
+        }
+
+        void ShowTimerMenu()
+        {
+            if (focusDone) { StartFocus(0); return; }
+            var m = Menus.New();
+            foreach (int min in new[] { 15, 25, 45, 60 }) { int mm = min; m.Items.Add(Menus.Item(L.F("Focus for {0} minutes", min), () => StartFocus(mm), false, focusLen == min)); }
+            if (focusLen > 0) { m.Items.Add(new ToolStripSeparator()); m.Items.Add(Menus.Item(L.T("Stop the timer"), () => StartFocus(0))); }
+            m.Items.Add(new ToolStripSeparator());
+            m.Items.Add(new ToolStripMenuItem(L.T("Read today") + ": " + StudyLog.Span(log.Seconds(DateTime.Now))) { Enabled = false });
+            Menus.Style(m);
+            Menus.Under(m, timerBtn, timerBtn.ClientRectangle, true);
         }
 
         /// <summary>Saves the language and reopens the window in it (same tab, file and page).</summary>
@@ -1677,7 +1801,8 @@ namespace StudyShelf
             title.Set(name != null ? Path.GetFileNameWithoutExtension(name) : (s != null ? s.Title : ""), sub);
             foreach (var c in new Control[] { btnZoomIn, btnZoomOut, btnZoom, btnFitW, btnFitP, btnPrev, btnNext, pageField, search, btnNote })
                 c.Enabled = has;
-            btnNight.Toggled = darkPages;
+            btnNight.Toggled = tone != 0;
+            UpdateStar(); FillPages();
             UpdatePageUi(); UpdateZoomUi(); UpdateSearchUi(); UpdateBack();
             toolbar.Invalidate(true);
         }
@@ -1719,7 +1844,8 @@ namespace StudyShelf
                 case Keys.Control | Keys.G: pageField.Box.Focus(); pageField.Box.SelectAll(); return true;
                 case Keys.Control | Keys.L: if (!sidebarOn) SetSidebar(true); seg.Selected = 0; filter.Box.Focus(); filter.Box.SelectAll(); return true;
                 case Keys.Control | Keys.B: SetSidebar(!sidebarOn); return true;
-                case Keys.Control | Keys.D: SetDarkPages(!darkPages); return true;
+                case Keys.Control | Keys.D: SetTone((tone + 1) % 3); return true;
+                case Keys.Control | Keys.K: if (subjects.Count > 0) FindAnyFile(); return true;
                 case Keys.Control | Keys.P: DoPrint(); return true;
                 case Keys.Control | Keys.Shift | Keys.M: if (V != null && V.Doc != null) btnNote.PerformClick2(); return true;
                 case Keys.Control | Keys.Shift | Keys.H: if (V != null && V.HasSelection) DoHighlight(0, false); return true;
@@ -1793,6 +1919,7 @@ namespace StudyShelf
         public bool PreFilterMessage(ref Message m)
         {
             const int Wheel = 0x020A, SideWheel = 0x020E;
+            if ((m.Msg >= 0x0100 && m.Msg <= 0x0109) || (m.Msg >= 0x0200 && m.Msg <= 0x020E)) log.LastInput = DateTime.Now;
             if (m.Msg != Wheel && m.Msg != SideWheel) return false;
             var from = FromHandle(m.HWnd) ?? FromChildHandle(m.HWnd);
             if (from == null || from.FindForm() != this) return false; // a menu or a dialog
@@ -1918,7 +2045,7 @@ namespace StudyShelf
             if (focusMode) ToggleFocus();
             foreach (var s in subjects) { RememberPage(s); if (s.OpenFile != null) S["open." + s.Key] = s.OpenFile; }
             S.SetBool("sidebar", sidebarOn);
-            S.SetBool("dark", darkPages);
+            S["tone"] = tone.ToString(); S["dark"] = null;
             S["sidebarWidth"] = sidebarWidth.ToString();
             S.SetBool("win.max", WindowState == FormWindowState.Maximized);
             var b = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;

@@ -1,7 +1,7 @@
 # Maintainer: eng-student <eng-student@users.noreply.github.com>
 # Arch, Manjaro, EndeavourOS. Run makepkg in this folder, with ../StudyShelf.exe, ../LICENSE and libpdfium.so copied into it.
 pkgname=studyshelf
-pkgver=3.4
+pkgver=3.5
 pkgrel=1
 pkgdesc="Read your school files, one tab per subject"
 arch=('x86_64')

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -14,6 +14,9 @@ namespace StudyShelf
         public class Group { public string Root, Name; public List<Card> Cards = new List<Card>(); }
 
         public List<Recent> Recents = new List<Recent>();
+        public List<Recent> Starred = new List<Recent>();
+        public StudyLog Log;
+        public event Action FindFile;
         public List<Group> Groups = new List<Group>();
         public int SubjectCount, FileCount;
         public Func<Recent, Bitmap> Thumb; // returns null until the preview is ready
@@ -100,10 +103,51 @@ namespace StudyShelf
             int top = AutoScrollPosition.Y;
             int y = Ui.Px(30) + top;
 
-            Ui.Text(g, Greeting(), hello, new Rectangle(x0, y, w, Ui.Px(40)), T.Text);
-            y += Ui.Px(40);
-            Ui.Text(g, L.N("subject", SubjectCount) + "  \u00B7  " + L.N("file", FileCount), sub, new Rectangle(x0, y, w, Ui.Px(24)), T.TextDim);
-            y += Ui.Px(44);
+            // ---------- greeting, search and this week ----------
+            bool wide = w >= Ui.Px(720);
+            int chartW = wide ? Ui.Px(330) : w, leftW = wide ? w - chartW - Ui.Px(28) : w;
+            Ui.Text(g, Greeting(), hello, new Rectangle(x0, y, leftW, Ui.Px(40)), T.Text);
+            Ui.Text(g, L.N("subject", SubjectCount) + "  \u00B7  " + L.N("file", FileCount), sub, new Rectangle(x0, y + Ui.Px(40), leftW, Ui.Px(24)), T.TextDim);
+            {
+                var r = new Rectangle(x0, y + Ui.Px(78), Math.Min(leftW, Ui.Px(440)), Ui.Px(42));
+                object key = "find";
+                Theme.FillRound(g, T.Surface, r, Ui.Px(10));
+                Theme.StrokeRound(g, Hover(key) ? T.Accent : T.Border, new RectangleF(r.X + 0.5f, r.Y + 0.5f, r.Width - 1, r.Height - 1), Ui.Px(10), Hover(key) ? 1.5f : 1f);
+                Theme.Icon(g, Ico.Search, new RectangleF(r.X + Ui.Px(13), r.Y + Ui.Px(12), Ui.Px(18), Ui.Px(18)), T.TextDim);
+                int kw = Ui.Measure("Ctrl+K", small) + Ui.Px(14);
+                Ui.Text(g, L.T("Search all subjects"), sub, new Rectangle(r.X + Ui.Px(40), r.Y, r.Width - Ui.Px(56) - kw, r.Height), T.TextDim);
+                var kr = new Rectangle(r.Right - kw - Ui.Px(10), r.Y + Ui.Px(10), kw, Ui.Px(22));
+                Theme.FillRound(g, T.Hover, kr, Ui.Px(5));
+                Ui.Text(g, "Ctrl+K", small, kr, T.TextDim, TextFormatFlags.HorizontalCenter);
+                hits.Add(new Hit { R = r, Key = key, Click = () => { if (FindFile != null) FindFile(); } });
+            }
+            var chart = new Rectangle(wide ? x0 + w - chartW : x0, wide ? y : y + Ui.Px(138), chartW, Ui.Px(124));
+            DrawWeek(g, chart);
+            y = (wide ? Math.Max(chart.Bottom, y + Ui.Px(120)) : chart.Bottom) + Ui.Px(30);
+
+            // ---------- starred ----------
+            if (Starred.Count > 0)
+            {
+                Theme.Icon(g, Ico.Star, new RectangleF(x0, y + Ui.Px(3), Ui.Px(18), Ui.Px(18)), T.TextDim);
+                Ui.Text(g, L.T("Starred"), head, new Rectangle(x0 + Ui.Px(26), y, w, Ui.Px(24)), T.Text);
+                y += Ui.Px(34);
+                int fw = Ui.Px(240), fh = Ui.Px(58), fg = Ui.Px(12), per = Math.Max(1, (w + fg) / (fw + fg));
+                fw = (w - (per - 1) * fg) / per;
+                for (int i = 0; i < Starred.Count; i++)
+                {
+                    var rc = Starred[i];
+                    var r = new Rectangle(x0 + i % per * (fw + fg), y + i / per * (fh + fg), fw, fh);
+                    bool hv = Hover(rc);
+                    Theme.FillRound(g, hv ? T.Selected : T.Surface, r, Ui.Px(10));
+                    Theme.StrokeRound(g, hv ? T.Accent : T.Border, new RectangleF(r.X + 0.5f, r.Y + 0.5f, r.Width - 1, r.Height - 1), Ui.Px(10));
+                    Theme.FileBadge(g, rc.Path, new RectangleF(r.X + Ui.Px(14), r.Y + Ui.Px(20), Ui.Px(28), Ui.Px(18)));
+                    Ui.Text(g, rc.Name, cardTitle, new Rectangle(r.X + Ui.Px(52), r.Y + Ui.Px(9), r.Width - Ui.Px(84), Ui.Px(21)), T.Text);
+                    Ui.Text(g, rc.Subject ?? "", small, new Rectangle(r.X + Ui.Px(52), r.Y + Ui.Px(30), r.Width - Ui.Px(84), Ui.Px(18)), T.TextDim);
+                    Theme.FillStar(g, new RectangleF(r.Right - Ui.Px(28), r.Y + Ui.Px(21), Ui.Px(15), Ui.Px(15)));
+                    hits.Add(new Hit { R = r, Key = rc, Click = () => { if (OpenRecent != null) OpenRecent(rc); }, Context = p => { if (RecentContext != null) RecentContext(rc, p); } });
+                }
+                y += (Starred.Count + per - 1) / per * (fh + fg) + Ui.Px(24);
+            }
 
             // ---------- continue reading ----------
             Theme.Icon(g, Ico.Clock, new RectangleF(x0, y + Ui.Px(3), Ui.Px(18), Ui.Px(18)), T.TextDim);
@@ -179,6 +223,32 @@ namespace StudyShelf
 
             int total = y - top;
             if (total != contentHeight) { contentHeight = total; AutoScrollMinSize = new Size(0, total); }
+        }
+
+        /// <summary>Reading time of the last seven days.</summary>
+        void DrawWeek(Graphics g, Rectangle r)
+        {
+            var T = Theme.Current;
+            if (Log == null) return;
+            Theme.FillRound(g, T.Surface, r, Ui.Px(12));
+            Theme.StrokeRound(g, T.Border, new RectangleF(r.X + 0.5f, r.Y + 0.5f, r.Width - 1, r.Height - 1), Ui.Px(12));
+            var today = DateTime.Now.Date;
+            int tw = Ui.Px(128), tx = r.X + Ui.Px(18);
+            Ui.Text(g, L.T("Read today"), small, new Rectangle(tx, r.Y + Ui.Px(14), tw, Ui.Px(20)), T.TextDim);
+            Ui.Text(g, StudyLog.Span(Log.Seconds(today)), head, new Rectangle(tx, r.Y + Ui.Px(36), tw, Ui.Px(28)), T.Text);
+            int streak = Log.Streak(today);
+            Ui.Text(g, L.F("Days in a row: {0}", streak), small, new Rectangle(tx, r.Y + Ui.Px(86), tw, Ui.Px(20)), streak > 1 ? T.Accent : T.TextDim);
+            int max = 30 * 60; // an axis of at least half an hour, so a few minutes don't look like a full day
+            for (int i = 0; i < 7; i++) max = Math.Max(max, Log.Seconds(today.AddDays(-i)));
+            int bx = tx + tw + Ui.Px(8), bw = (r.Right - Ui.Px(16) - bx) / 7, bh = Ui.Px(70), by = r.Y + Ui.Px(16);
+            for (int i = 0; i < 7; i++)
+            {
+                var d = today.AddDays(i - 6); int s = Log.Seconds(d);
+                float cw = Math.Min(Ui.Px(14), bw - Ui.Px(6)), cx = bx + i * bw + (bw - cw) / 2f, h = s == 0 ? 0 : Math.Max(Ui.Px(4), bh * (float)s / max);
+                Theme.FillRound(g, T.Dark ? T.Hover : T.Bg, new RectangleF(cx, by, cw, bh), Ui.Px(4));
+                if (h > 0) Theme.FillRound(g, i == 6 ? T.Accent : Theme.Mix(T.Surface, T.Accent, 0.5f), new RectangleF(cx, by + bh - h, cw, h), Math.Min(Ui.Px(4), h / 2));
+                Ui.Text(g, L.Culture.DateTimeFormat.GetShortestDayName(d.DayOfWeek), small, new Rectangle(bx + i * bw - Ui.Px(4), by + bh + Ui.Px(4), bw + Ui.Px(8), Ui.Px(18)), i == 6 ? T.Text : T.TextDim, TextFormatFlags.HorizontalCenter);
+            }
         }
 
         void DrawRecent(Graphics g, Recent rc, Rectangle r, bool hover)

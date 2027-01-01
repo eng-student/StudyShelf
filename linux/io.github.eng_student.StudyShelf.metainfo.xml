@@ -15,5 +15,5 @@
   <url type="bugtracker">https://github.com/eng-student/StudyShelf/issues</url>
   <url type="vcs-browser">https://github.com/eng-student/StudyShelf</url>
   <content_rating type="oars-1.1"/>
-  <releases><release version="3.4" date="2027-01-01"/><release version="3.3" date="2026-12-23"/></releases>
+  <releases><release version="3.5" date="2027-01-01"/><release version="3.3" date="2026-12-23"/></releases>
 </component>

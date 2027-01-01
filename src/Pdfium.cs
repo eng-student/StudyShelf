@@ -161,8 +161,11 @@ namespace StudyShelf
 
         static byte[] darkLut;
 
+        // page colours: 0 = as in the file, 1 = warm (sepia), 2 = night
+        public static Color Paper(int tone) { return tone == 1 ? Color.FromArgb(250, 240, 219) : tone == 2 ? Color.FromArgb(40, 40, 44) : Color.White; }
+
         /// <summary>Renders one page. Caller must hold Pdfium.Lock.</summary>
-        public unsafe Bitmap Render(int index, int w, int h, bool dark)
+        public unsafe Bitmap Render(int index, int w, int h, int tone)
         {
             if (Handle == IntPtr.Zero || w < 1 || h < 1) return null;
             IntPtr page = Pdfium.FPDF_LoadPage(Handle, index);
@@ -178,7 +181,18 @@ namespace StudyShelf
                     Pdfium.FPDFBitmap_FillRect(fb, 0, 0, w, h, 0xFFFFFFFF);
                     Pdfium.FPDF_RenderPageBitmap(fb, page, 0, 0, w, h, 0, 0x01 /* FPDF_ANNOT */);
                     Pdfium.FPDFBitmap_Destroy(fb);
-                    if (dark)
+                    if (tone == 1)
+                    {
+                        // warm: white becomes cream, black becomes dark brown, colours stay recognisable
+                        var R = new byte[256]; var G = new byte[256]; var B = new byte[256]; var pc = Paper(1);
+                        for (int i = 0; i < 256; i++) { R[i] = (byte)(48 + i * (pc.R - 48) / 255); G[i] = (byte)(38 + i * (pc.G - 38) / 255); B[i] = (byte)(28 + i * (pc.B - 28) / 255); }
+                        for (int y = 0; y < h; y++)
+                        {
+                            byte* p = (byte*)data.Scan0 + (long)y * data.Stride;
+                            for (int x = 0; x < w; x++, p += 4) { p[0] = B[p[0]]; p[1] = G[p[1]]; p[2] = R[p[2]]; }
+                        }
+                    }
+                    if (tone == 2)
                     {
                         // night mode: flip brightness but keep colours (red stays red), then soften the contrast
                         if (darkLut == null)

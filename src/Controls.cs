@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -171,7 +171,7 @@ namespace StudyShelf
 
         public void PerformClick2() { OnClick(EventArgs.Empty); }
 
-        public void SetLabel(string l) { if (Label == l) return; Label = l; FitSize(); Invalidate(); if (Parent != null) Parent.PerformLayout(); }
+        public void SetLabel(string l) { if (Label == l) return; Label = l; var old = Size; FitSize(); Invalidate(); if (Parent != null && Size != old) Parent.PerformLayout(); }
 
         protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); hover = true; Invalidate(); }
         protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hover = false; down = false; Invalidate(); }
@@ -202,7 +202,8 @@ namespace StudyShelf
             }
             int iconSz = Ui.Px(18);
             int x = string.IsNullOrEmpty(Label) ? (Width - iconSz) / 2 : Ui.Px(9);
-            if (ShowIcon) Theme.Icon(g, Icon, new RectangleF(x, (Height - iconSz) / 2f, iconSz, iconSz), fg);
+            if (ShowIcon && Icon == Ico.Star && Toggled) Theme.FillStar(g, new RectangleF(x, (Height - iconSz) / 2f, iconSz, iconSz));
+            else if (ShowIcon) Theme.Icon(g, Icon, new RectangleF(x, (Height - iconSz) / 2f, iconSz, iconSz), fg);
             if (!string.IsNullOrEmpty(Label))
             {
                 int tx = ShowIcon ? Ui.Px(33) : Ui.Px(12);
@@ -589,6 +590,7 @@ namespace StudyShelf
         public bool AcceptDrops;
         public string DropHint = "";
         bool dragActive; int dropRow = -1;
+        public Func<string, bool> Starred;
         public Func<string, float> Progress; // reading progress 0..1 for a file, or < 0
         readonly Font smallFont = Theme.Font(8.5f);
 
@@ -852,7 +854,9 @@ namespace StudyShelf
                     Theme.FileBadge(g, n.Path, new RectangleF(x, r.Y + (r.Height - Ui.Px(16)) / 2f, Ui.Px(24), Ui.Px(16)));
                     float prog = Progress != null ? Progress(n.Path) : -1;
                     int barW = prog >= 0 ? Ui.Px(30) : 0;
-                    Ui.Text(g, n.Name, font, new Rectangle(x + Ui.Px(32), r.Y, r.Right - x - Ui.Px(36) - (barW > 0 ? barW + Ui.Px(8) : 0), r.Height), isOpen ? T.Accent : T.Text);
+                    int right = r.Right - Ui.Px(4) - (barW > 0 ? barW + Ui.Px(8) : 0);
+                    if (Starred != null && Starred(n.Path)) { right -= Ui.Px(18); Theme.FillStar(g, new RectangleF(right + Ui.Px(2), r.Y + (r.Height - Ui.Px(14)) / 2f, Ui.Px(14), Ui.Px(14))); }
+                    Ui.Text(g, n.Name, font, new Rectangle(x + Ui.Px(32), r.Y, right - x - Ui.Px(32), r.Height), isOpen ? T.Accent : T.Text);
                     if (barW > 0)
                     {
                         // reading progress

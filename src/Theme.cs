@@ -13,7 +13,7 @@ namespace StudyShelf
     enum Ico
     {
         Sidebar, Plus, Minus, Search, FitWidth, FitPage, Moon, External, Save, ChevronUp, ChevronDown,
-        ChevronRight, ChevronLeft, Folder, FolderPlus, Gear, Close, Refresh, File, Drop, More, Print, Focus, List, Back, Home, Clock, FilePlus, Edit, Trash, Note, Copy, Globe
+        ChevronRight, ChevronLeft, Folder, FolderPlus, Gear, Close, Refresh, File, Drop, More, Print, Focus, List, Back, Home, Clock, FilePlus, Edit, Trash, Note, Copy, Globe, Star, Timer, Pages
     }
 
     /// <summary>Fluent-style colours, fonts and vector icons. Follows the Windows light/dark setting.</summary>
@@ -148,6 +148,42 @@ namespace StudyShelf
         }
 
         /// <summary>Draws a line icon designed on a 24×24 grid into rect r.</summary>
+        static PointF[] StarPoints()
+        {
+            var pts = new PointF[10];
+            for (int i = 0; i < 10; i++)
+            {
+                double a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 == 0 ? 9.2 : 4.1;
+                pts[i] = new PointF((float)(12 + rad * Math.Cos(a)), (float)(12.6 + rad * Math.Sin(a)));
+            }
+            return pts;
+        }
+
+        public static readonly Color StarColor = Color.FromArgb(245, 166, 11);
+
+        public static void FillStar(Graphics g, RectangleF r)
+        {
+            var st = g.Save(); Ui.Unmirror(g, ref r);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            float k = Math.Min(r.Width, r.Height) / 24f;
+            g.TranslateTransform(r.X, r.Y); g.ScaleTransform(k, k);
+            using (var b = new SolidBrush(StarColor)) using (var p = new Pen(StarColor, 1.6f) { LineJoin = LineJoin.Round }) { g.FillPolygon(b, StarPoints()); g.DrawPolygon(p, StarPoints()); }
+            g.Restore(st);
+        }
+
+        // ---------- accent colour ----------
+        static readonly Color[] accents = { C(0x2563EB), C(0x7C3AED), C(0x0B7F58), C(0xC92A68), C(0xB9500B), C(0x0B7285) };
+        public static readonly string[] AccentNames = { "Blue", "Violet", "Green", "Pink", "Orange", "Teal" };
+        public static Color AccentSample(int i) { return accents[i]; }
+
+        public static void SetAccent(int i)
+        {
+            if (i < 0 || i >= accents.Length) i = 0;
+            var a = accents[i];
+            Light.Accent = a; Light.AccentHover = Mix(a, Color.Black, 0.16f); Light.Selected = Mix(Light.Surface, a, 0.14f);
+            DarkTheme.Accent = Mix(a, Color.White, 0.42f); DarkTheme.AccentHover = Mix(a, Color.White, 0.55f); DarkTheme.Selected = Mix(DarkTheme.Surface, a, 0.34f);
+        }
+
         public static void Icon(Graphics g, Ico ico, RectangleF r, Color c, float stroke = 1.75f)
         {
             var st = g.Save();
@@ -245,6 +281,16 @@ namespace StudyShelf
                     case Ico.Copy:
                         using (var rr = Round(new RectangleF(8, 8, 12, 12), 2)) g.DrawPath(p, rr);
                         g.DrawLines(p, new[] { new PointF(5, 16), new PointF(4, 16), new PointF(4, 4), new PointF(16, 4), new PointF(16, 5) });
+                        break;
+                    case Ico.Star:
+                        g.DrawPolygon(p, StarPoints());
+                        break;
+                    case Ico.Timer:
+                        g.DrawEllipse(p, 4.5f, 6.5f, 15, 15);
+                        g.DrawLine(p, 12, 10.5f, 12, 14); g.DrawLine(p, 10, 3, 14, 3); g.DrawLine(p, 12, 3, 12, 6.5f); g.DrawLine(p, 18, 6.5f, 19.5f, 8);
+                        break;
+                    case Ico.Pages:
+                        foreach (var q in new[] { new PointF(4, 4), new PointF(13.5f, 4), new PointF(4, 13.5f), new PointF(13.5f, 13.5f) }) using (var rr = Round(new RectangleF(q.X, q.Y, 6.5f, 6.5f), 1.5f)) g.DrawPath(p, rr);
                         break;
                     case Ico.Globe:
                         g.DrawEllipse(p, 3.5f, 3.5f, 17, 17);

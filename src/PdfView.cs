@@ -62,7 +62,8 @@ namespace StudyShelf
         public float Zoom { get; private set; }
         public FitMode Fit { get; private set; }
         public int CurrentPage { get; private set; }
-        public bool DarkPages { get; private set; }
+        public int Tone { get; private set; } // see PdfDocument.Paper
+        public bool DarkPages { get { return Tone == 2; } }
         public string Query { get; private set; }
         public int HitCount { get { return hits == null ? 0 : hits.Count; } }
         public int HitIndex { get { return curHit; } }
@@ -135,7 +136,7 @@ namespace StudyShelf
         int Px(int v) { return (int)(v * dpi / 96f); }
         int Gap { get { return Px(12); } }
 
-        Color Back { get { return DarkPages ? Color.FromArgb(24, 24, 27) : Theme.Current.Content; } }
+        Color Back { get { return DarkPages ? Color.FromArgb(24, 24, 27) : Tone == 1 && !Theme.Current.Dark ? Color.FromArgb(233, 222, 199) : Theme.Current.Content; } }
 
         // ---------- document ----------
 
@@ -213,10 +214,10 @@ namespace StudyShelf
             Invalidate();
         }
 
-        public void SetDark(bool dark)
+        public void SetTone(int tone)
         {
-            if (dark == DarkPages) return;
-            DarkPages = dark; gen++; ClearCache(); ClearStale(); Invalidate();
+            if (tone == Tone) return;
+            Tone = tone; gen++; ClearCache(); ClearStale(); Invalidate();
         }
 
         // ---------- layout & zoom ----------
@@ -891,7 +892,7 @@ namespace StudyShelf
 
             g.InterpolationMode = InterpolationMode.Bilinear;
             using (var shadow = new SolidBrush(DarkPages || T.Dark ? Color.FromArgb(10, 10, 12) : Color.FromArgb(200, 203, 210)))
-            using (var paper = new SolidBrush(DarkPages ? Color.FromArgb(40, 40, 44) : Color.White))
+            using (var paper = new SolidBrush(PdfDocument.Paper(Tone)))
             {
                 for (int p = first; p <= last; p++)
                 {
@@ -1128,10 +1129,10 @@ namespace StudyShelf
             int w = rects[p].Width, h = rects[p].Height;
             double px = (double)w * h;
             if (px > 16e6) { double k = Math.Sqrt(16e6 / px); w = (int)(w * k); h = (int)(h * k); } // cap very deep zoom at ~16 MP
-            bool dark = DarkPages;
+            int tone = Tone;
             RenderQueue.Add(
                 () => g == gen && doc == Doc && p >= visFirst - 1 && p <= visLast + 1,
-                () => doc.Render(p, w, h, dark),
+                () => doc.Render(p, w, h, tone),
                 (bmp, tried) =>
                 {
                     if (IsDisposed || !IsHandleCreated) { if (bmp != null) bmp.Dispose(); return; }

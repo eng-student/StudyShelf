@@ -1,4 +1,4 @@
-﻿StudyShelf 3.4 - your school files, sorted by subject
+﻿StudyShelf 3.5 - your school files, sorted by subject
 =====================================================
 
 INSTALL

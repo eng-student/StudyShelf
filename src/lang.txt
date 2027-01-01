@@ -288,3 +288,29 @@ That is the original file. Choose another name, so the original stays as it is.�
 Translate online¦ترجمة عبر الإنترنت¦Traduire en ligne¦Traducir en línea¦Online übersetzen¦Çevrimiçi çevir
 Translate into¦الترجمة إلى¦Traduire en¦Traducir al¦Übersetzen in¦Şu dile çevir
 Text copied. Paste it into the page with Ctrl+V.¦تم نسخ النص. الصقه في الصفحة بـ Ctrl+V.¦Texte copié. Collez-le dans la page avec Ctrl+V.¦Texto copiado. Pégalo en la página con Ctrl+V.¦Text kopiert. Füge ihn mit Strg+V auf der Seite ein.¦Metin kopyalandı. Sayfaya Ctrl+V ile yapıştırın.
+{0} min¦{0} د¦{0} min¦{0} min¦{0} Min.¦{0} dk
+{0} h {1} min¦{0} س {1} د¦{0} h {1} min¦{0} h {1} min¦{0} Std. {1} Min.¦{0} sa {1} dk
+Pages¦الصفحات¦Pages¦Páginas¦Seiten¦Sayfalar
+Open a file to see its pages.¦افتح ملفا لترى صفحاته.¦Ouvrez un fichier pour voir ses pages.¦Abre un archivo para ver sus páginas.¦Öffne eine Datei, um ihre Seiten zu sehen.¦Sayfalarını görmek için bir dosya açın.
+Page colour¦لون الصفحة¦Couleur des pages¦Color de las páginas¦Seitenfarbe¦Sayfa rengi
+Page colour: white, warm, night¦لون الصفحة: أبيض، دافئ، ليلي¦Couleur des pages : blanc, chaud, nuit¦Color de las páginas: blanco, cálido, noche¦Seitenfarbe: weiß, warm, Nacht¦Sayfa rengi: beyaz, sıcak, gece
+White¦أبيض¦Blanc¦Blanco¦Weiß¦Beyaz
+Warm¦دافئ¦Chaud¦Cálido¦Warm¦Sıcak
+Night¦ليلي¦Nuit¦Noche¦Nacht¦Gece
+Focus timer¦مؤقت التركيز¦Minuteur de concentration¦Temporizador de concentración¦Fokus-Timer¦Odaklanma zamanlayıcısı
+Focus for {0} minutes¦ركز لمدة {0} دقيقة¦Se concentrer {0} minutes¦Concentrarse {0} minutos¦{0} Minuten fokussieren¦{0} dakika odaklan
+Stop the timer¦أوقف المؤقت¦Arrêter le minuteur¦Detener el temporizador¦Timer stoppen¦Zamanlayıcıyı durdur
+Take a break¦خذ استراحة¦Faites une pause¦Haz una pausa¦Mach eine Pause¦Mola ver
+{0} minutes done. Time for a break.¦انتهت {0} دقيقة. حان وقت الاستراحة.¦{0} minutes terminées. C’est l’heure de la pause.¦{0} minutos completados. Hora de descansar.¦{0} Minuten geschafft. Zeit für eine Pause.¦{0} dakika tamamlandı. Mola zamanı.
+Read today¦قراءة اليوم¦Lu aujourd’hui¦Leído hoy¦Heute gelesen¦Bugün okunan
+Days in a row: {0}¦أيام متتالية: {0}¦Jours d’affilée : {0}¦Días seguidos: {0}¦Tage in Folge: {0}¦Art arda gün: {0}
+Starred¦المميزة بنجمة¦Favoris¦Favoritos¦Favoriten¦Yıldızlı
+Add star¦أضف نجمة¦Ajouter aux favoris¦Añadir a favoritos¦Zu Favoriten hinzufügen¦Yıldız ekle
+Remove star¦أزل النجمة¦Retirer des favoris¦Quitar de favoritos¦Aus Favoriten entfernen¦Yıldızı kaldır
+Star this file to keep it on Home¦أضف نجمة ليبقى الملف في الصفحة الرئيسية¦Ajouter aux favoris pour le garder sur l’accueil¦Añadir a favoritos para tenerlo en Inicio¦Als Favorit auf der Startseite behalten¦Ana sayfada tutmak için yıldızla
+Starred. You will find it on Home.¦تمت إضافة النجمة. ستجده في الصفحة الرئيسية.¦Ajouté aux favoris. Vous le trouverez sur l’accueil.¦Añadido a favoritos. Lo encontrarás en Inicio.¦Zu Favoriten hinzugefügt. Du findest sie auf der Startseite.¦Yıldızlandı. Ana sayfada bulabilirsiniz.
+Star removed¦أزيلت النجمة¦Retiré des favoris¦Quitado de favoritos¦Aus Favoriten entfernt¦Yıldız kaldırıldı
+Find a file¦البحث عن ملف¦Trouver un fichier¦Buscar un archivo¦Datei finden¦Dosya bul
+Find a file in any subject¦البحث عن ملف في كل المواد¦Trouver un fichier dans toutes les matières¦Buscar un archivo en todas las asignaturas¦Datei in allen Fächern finden¦Tüm derslerde dosya bul
+Search all subjects¦البحث في كل المواد¦Rechercher dans toutes les matières¦Buscar en todas las asignaturas¦Alle Fächer durchsuchen¦Tüm derslerde ara
+No file with that name.¦لا يوجد ملف بهذا الاسم.¦Aucun fichier avec ce nom.¦Ningún archivo con ese nombre.¦Keine Datei mit diesem Namen.¦Bu adda dosya yok.
